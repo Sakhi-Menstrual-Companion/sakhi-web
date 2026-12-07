@@ -48,12 +48,14 @@
     --w-sub: rgba(108, 22, 67, 0.72);
     --w-outline: var(--w-plum);
     --w-ghostfill: #ffffff;
-    /* Plum taken most of the way to black, kept warm rather than neutral so
-       it belongs to the pink under it. Translucent, so the ground still
-       moves behind it. */
-    --w-navfill: rgba(40, 9, 25, 0.84);
-    --w-navink: rgba(255, 255, 255, 0.78);
-    --w-navshadow: 0 16px 36px -20px rgba(58, 12, 34, 0.7);
+    /* The brand's own plum, left translucent rather than taken towards
+       black: over the pale ground it settles around #863d63, which is dark
+       enough to read as an object and soft enough not to weigh on the page
+       (Karan, 2026-12-07, "dark sa" but "not bahut dark"). White on it
+       measures about 7.3:1. */
+    --w-navfill: rgba(108, 22, 67, 0.82);
+    --w-navink: rgba(255, 255, 255, 0.82);
+    --w-navshadow: 0 14px 30px -20px rgba(108, 22, 67, 0.55);
     --w-word: #ffffff;
     --w-grain: 0.5;
   }
@@ -139,8 +141,8 @@
     margin-left: 8px;
     padding: 9px 18px;
     border-radius: 999px;
-    background: var(--w-secondary);
-    color: #fff;
+    background: #ffffff;
+    color: var(--w-plum);
     font-size: 13px;
     font-weight: 600;
   }
