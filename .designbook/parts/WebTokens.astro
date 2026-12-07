@@ -52,6 +52,8 @@
     --w-navedge: var(--w-tint-strong);
     --w-navink: var(--w-plum);
     --w-navshadow: 0 10px 30px -14px rgba(108, 22, 67, 0.34);
+    /* SakhiWordmark's own default tone. */
+    --w-word: var(--w-primary);
     --w-grain: 0.5;
   }
 
@@ -102,19 +104,21 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--w-head);
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--w-title);
   }
 
-  .w-brand-dot {
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    background: var(--w-primary);
-    display: grid;
-    place-items: center;
+  /* The mark is a rounded square, not a disc: rx 200 of 905 is 22 per cent,
+     which at 29 is 6.4. */
+  .w-logo {
+    display: block;
+    border-radius: 6.4px;
+  }
+
+  .w-word {
+    font-family: var(--w-head);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--w-word);
   }
 
   .w-links {
@@ -258,6 +262,7 @@
     --w-navink: #ffffff;
     --w-navshadow: none;
     --w-ghostfill: transparent;
+    --w-word: #ffffff;
     --w-grain: 0.35;
   }
 </style>
