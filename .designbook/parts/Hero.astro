@@ -1,0 +1,70 @@
+---
+// The homepage hero, copied from src/app/page.tsx: the 1024 nav pill, the
+// centred 100px headline, the 20px line under it, the two pills stacked, and
+// the 400 wide phone. Nothing here moves between directions.
+//
+// `ground` is the only thing a page passes: the class that sets the colours.
+// `art` turns on the drawn marks behind the hero, which is itself part of the
+// colour decision rather than a layout change, since they sit in the
+// background and nothing shifts to make room for them.
+import Mark from '@board/parts/Marks.astro';
+
+interface Props {
+  ground: string;
+  art?: boolean;
+}
+const { ground, art = false } = Astro.props;
+---
+
+<div class={`w ${ground}`}>
+  <nav class="w-nav">
+    <span class="w-brand">
+      <span class="w-brand-dot">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M12 21.2c-1.1-.9-8.6-5.4-9.5-10.4C1.8 7.3 4 4.1 7.2 3.7c2-.3 3.9.7 4.9 2.4 1-1.8 2.8-2.9 4.8-2.6 3.3.4 5.4 3.7 4.6 7.2-1 5-8.3 9.6-9.5 10.5z"/></svg>
+      </span>
+      sakhi.
+    </span>
+    <span class="w-links">
+      <a href="#">Features</a>
+      <a href="#">Health Library</a>
+      <span class="w-nav-cta">Download</span>
+    </span>
+  </nav>
+
+  {art && (
+    <>
+      {/* Behind the hero and well clear of the words: the headline column is
+          the middle 700, so every mark sits outside it. */}
+      <Mark name="sprig" size={88} color="var(--w-rose-soft)" rotate={-22} top="150px" left="74px" opacity={0.75} />
+      <Mark name="bloom" size={58} color="var(--w-tint-strong)" rotate={14} top="320px" left="176px" opacity={0.9} />
+      <Mark name="heart" size={30} color="var(--w-primary)" rotate={-12} top="262px" left="42px" opacity={0.65} />
+      <Mark name="beads" size={72} color="var(--w-rose-soft)" rotate={200} top="486px" left="104px" opacity={0.6} />
+      <Mark name="petal" size={46} color="var(--w-menstrual-fill)" rotate={-28} top="620px" left="38px" opacity={0.9} />
+
+      <Mark name="sparkle" size={38} color="var(--w-rose-mid)" top="178px" right="96px" opacity={0.8} />
+      <Mark name="sprig" size={70} color="var(--w-tint-strong)" rotate={166} top="330px" right="46px" opacity={0.9} />
+      <Mark name="heart" size={20} color="var(--w-rose-mid)" rotate={16} top="268px" right="186px" opacity={0.6} />
+      <Mark name="bloom" size={44} color="var(--w-menstrual-fill)" rotate={-10} top="540px" right="128px" opacity={0.85} />
+      <Mark name="sparkle" size={24} color="var(--w-primary)" top="660px" right="62px" opacity={0.55} />
+    </>
+  )}
+
+  <div class="w-hero">
+    <h1 class="w-h1">Know your<br />own body</h1>
+    <p class="w-lede">The health companion for Indian women</p>
+
+    <div class="w-cta">
+      <span class="w-btn w-btn-fill">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Download Sakhi
+      </span>
+      <span class="w-btn w-btn-ghost">See what it does</span>
+    </div>
+
+    <img
+      class="w-phone"
+      src="/@repo/src/assets/framed-calendar.png"
+      alt="Sakhi's home screen on day 2 of a period, with the September calendar open underneath"
+    />
+  </div>
+</div>
