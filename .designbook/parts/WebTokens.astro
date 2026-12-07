@@ -47,9 +47,11 @@
     --w-title: var(--w-plum);
     --w-sub: rgba(108, 22, 67, 0.72);
     --w-outline: var(--w-plum);
-    --w-navfill: rgba(255, 255, 255, 0.72);
-    --w-navedge: rgba(108, 22, 67, 0.08);
-    --w-navink: rgba(108, 22, 67, 0.78);
+    --w-ghostfill: #ffffff;
+    --w-navfill: #ffffff;
+    --w-navedge: var(--w-tint-strong);
+    --w-navink: var(--w-plum);
+    --w-navshadow: 0 10px 30px -14px rgba(108, 22, 67, 0.34);
     --w-grain: 0.5;
   }
 
@@ -92,6 +94,7 @@
     border-radius: 999px;
     background: var(--w-navfill);
     border: 1px solid var(--w-navedge);
+    box-shadow: var(--w-navshadow);
     backdrop-filter: blur(20px) saturate(180%);
   }
 
@@ -121,8 +124,9 @@
   }
 
   .w-links a {
-    padding: 8px 12px;
+    padding: 8px 14px;
     font-size: 13px;
+    font-weight: 500;
     color: var(--w-navink);
     text-decoration: none;
   }
@@ -166,11 +170,13 @@
     color: var(--w-sub);
   }
 
-  /* Stacked, not side by side: that is what the page does. */
+  /* One row (Karan, 2026-12-07). Two stores, side by side and the same
+     size, because the app is live on both and neither is the second one. */
   .w-cta {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    justify-content: center;
     gap: 16px;
   }
 
@@ -178,12 +184,29 @@
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 24px 32px;
+    min-width: 232px;
+    padding: 18px 30px;
     border-radius: 999px;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 700;
     line-height: 1;
     text-decoration: none;
+  }
+
+  /* The store name sits over a smaller line, the way a store badge reads. */
+  .w-btn span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+  }
+
+  .w-btn small {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: 0.72;
   }
 
   .w-btn-fill {
@@ -194,6 +217,7 @@
   .w-btn-ghost {
     border: 2px solid var(--w-outline);
     color: var(--w-outline);
+    background: var(--w-ghostfill);
   }
 
   .w-phone {
@@ -229,9 +253,11 @@
     --w-title: #ffffff;
     --w-sub: rgba(255, 255, 255, 0.72);
     --w-outline: #ffffff;
-    --w-navfill: rgba(255, 255, 255, 0.12);
-    --w-navedge: rgba(255, 255, 255, 0.16);
-    --w-navink: rgba(255, 255, 255, 0.8);
+    --w-navfill: rgba(255, 255, 255, 0.14);
+    --w-navedge: rgba(255, 255, 255, 0.22);
+    --w-navink: #ffffff;
+    --w-navshadow: none;
+    --w-ghostfill: transparent;
     --w-grain: 0.35;
   }
 </style>
