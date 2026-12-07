@@ -1,19 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Lato, Inter } from "next/font/google";
+import { Lato } from "next/font/google";
 import "./globals.css";
 import { ViewTransitions } from "next-view-transitions";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { AppDownloadBand } from "@/components/ui/app-download-band";
+import { ChromeGate } from "@/components/layout/chrome-gate";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import { GLASS_ROOT_ID } from "@/lib/liquid-glass";
 
-// Body: neutral, highly legible. Correct register for health copy.
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-
+/**
+ * One typeface for the whole site, body and headings both.
+ *
+ * Inter used to carry body copy with Lato on headings. Two faces that close
+ * together do not read as a pairing, they read as a bug, and Lato is the face
+ * Sakhi's app and brand material already use. The reasoning sits beside
+ * `--font-sans` in globals.css.
+ */
 const lato = Lato({
   subsets: ["latin"],
-  weight: ["100", "300", "400", "700", "900"],
+  /* The three weights the app actually ships: Lato-Light, Lato-Regular and
+     Lato-Bold (DS.Colors / Font.LatoWeight in SakhiDesignSystem.swift). 900
+     was loaded here and used nowhere, and asking for a weight the app does
+     not own is how the site and the app drift apart. */
+  weight: ["300", "400", "700"],
   style: ["normal", "italic"],
   variable: "--font-lato",
   display: "swap",
@@ -28,7 +38,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Sakhi - Your Health Companion",
   description:
-    "Sakhi is the female health companion every Indian woman deserves. Log your health, ask Sakhi AI, share with one trusted person who cares for you, and walk home with Stay With Me.",
+    "Sakhi is the female health companion every Indian woman deserves. Log your cycle, ask Sakhi AI, carry a doctor-ready report, and share with one trusted person who cares for you. Free on iPhone and Android.",
   keywords: ["period tracker", "menstrual health", "women's health", "PCOD", "PCOS", "India", "Sakhi"],
   openGraph: {
     title: "Sakhi - Your Health Companion",
@@ -82,7 +92,7 @@ export default function RootLayout({
         lang="en"
         suppressHydrationWarning
         data-scroll-behavior="smooth"
-        className={`${lato.variable} ${body.variable} h-full antialiased`}
+        className={`${lato.variable} h-full antialiased`}
       >
         <head>
           <script dangerouslySetInnerHTML={{ __html: revealBootstrap }} />
@@ -114,12 +124,16 @@ export default function RootLayout({
             >
               Skip to content
             </a>
-            <Navbar />
+            <ChromeGate>
+              <Navbar />
+            </ChromeGate>
             <main id="main" className="flex-1">
               {children}
             </main>
-            <AppDownloadBand />
-            <Footer />
+            <ChromeGate>
+              <AppDownloadBand />
+              <Footer />
+            </ChromeGate>
           </div>
         </body>
       </html>

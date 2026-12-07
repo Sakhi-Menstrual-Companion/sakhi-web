@@ -1,4 +1,5 @@
-import { appStoreLive, appStoreUrl } from "@/lib/stores";
+import { anyStoreLive } from "@/lib/stores";
+import { DownloadModal } from "@/components/ui/download-modal";
 import type { Metadata } from "next";
 import { Download, Handshake, Mail, Megaphone } from "lucide-react";
 
@@ -43,10 +44,14 @@ const ways = [
     icon: Download,
     title: "Download & use",
     body: "Be an early user. Every log, every bug report, every moment of 'this doesn't feel right' makes Sakhi better for the next woman.",
-    cta: appStoreLive ? "Download Sakhi" : "Coming soon to the App Store",
-    // Until the listing is public, point at how to reach us rather than at a not-found page.
-    href: appStoreLive ? appStoreUrl : "/support",
-    external: appStoreLive,
+    cta: anyStoreLive ? "Download Sakhi" : "Coming soon to the stores",
+    /* Until a listing is public, point at how to reach us rather than at a
+       not-found page. Now that both stores are live this opens the picker
+       rather than the App Store directly, so an Android reader is never sent
+       to a listing they cannot install from. */
+    modal: anyStoreLive,
+    href: "/support",
+    external: false,
   },
   {
     id: "ambassador",
@@ -153,14 +158,25 @@ export default function ResourcesPage() {
                 </div>
                 <h3 className="text-h4 mt-5 text-foreground">{w.title}</h3>
                 <p className="mt-2.5 flex-1 text-[14px] leading-relaxed text-muted-foreground">{w.body}</p>
-                <a
-                  href={w.href}
-                  target={w.external ? "_blank" : undefined}
-                  rel={w.external ? "noopener noreferrer" : undefined}
-                  className="mt-6 text-[14px] font-semibold text-secondary no-underline underline-offset-[3px] hover:underline"
-                >
-                  {w.cta} →
-                </a>
+                {"modal" in w && w.modal ? (
+                  <DownloadModal>
+                    <button
+                      type="button"
+                      className="mt-6 cursor-pointer text-left text-[14px] font-semibold text-secondary underline-offset-[3px] hover:underline"
+                    >
+                      {w.cta} →
+                    </button>
+                  </DownloadModal>
+                ) : (
+                  <a
+                    href={w.href}
+                    target={w.external ? "_blank" : undefined}
+                    rel={w.external ? "noopener noreferrer" : undefined}
+                    className="mt-6 text-[14px] font-semibold text-secondary no-underline underline-offset-[3px] hover:underline"
+                  >
+                    {w.cta} →
+                  </a>
+                )}
               </div>
             ))}
           </div>

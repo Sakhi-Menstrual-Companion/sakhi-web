@@ -1,4 +1,4 @@
-import { appStoreLive, appStoreUrl } from "@/lib/stores";
+import { appStoreLive, appStoreUrl, playStoreLive, playStoreUrl } from "@/lib/stores";
 const siteUrl = "https://www.teamsakhi.com";
 
 /**
@@ -39,15 +39,23 @@ export const softwareApplicationJsonLd = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   name: "Sakhi",
-  operatingSystem: "iOS",
+  // Both platforms since 2026-11-16, read off the store flags rather than
+  // typed in, so this string cannot drift from what the buttons actually do.
+  operatingSystem: [
+    ...(appStoreLive ? ["iOS", "watchOS"] : []),
+    ...(playStoreLive ? ["Android"] : []),
+  ].join(", "),
   applicationCategory: "HealthApplication",
   description:
-    "A free period tracker and health companion for Indian women. Cycle tracking, symptom logging, Sakhi AI, a doctor-ready health report, Be Her Sakhi consent-based sharing with one trusted person, and Stay With Me for the walk home, on iPhone and Apple Watch.",
+    "A free period tracker and health companion for Indian women. Cycle tracking, symptom and mood logging, Sakhi AI, a doctor-ready health report, and Be Her Sakhi consent-based sharing with one trusted person. On iPhone, Apple Watch and Android.",
   softwareVersion: "2.0.3",
   url: `${siteUrl}/product`,
-  // Only once the listing is public. This was unconditional and pointed at a store page
-  // that did not exist, which is a broken link in the markup search engines read.
-  ...(appStoreLive ? { downloadUrl: appStoreUrl } : {}),
+  // Only once a listing is public. downloadUrl was unconditional once and pointed at a
+  // store page that did not exist, which is a broken link in the markup search engines
+  // read. Google takes a single downloadUrl, so iOS wins where both are live and the
+  // Play listing is carried as a sameAs instead.
+  ...(appStoreLive ? { downloadUrl: appStoreUrl } : playStoreLive ? { downloadUrl: playStoreUrl } : {}),
+  ...(appStoreLive && playStoreLive ? { sameAs: [appStoreUrl, playStoreUrl] } : {}),
   offers: {
     "@type": "Offer",
     price: "0",

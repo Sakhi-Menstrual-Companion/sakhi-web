@@ -14,18 +14,14 @@ import journeyHighlightsScreen from "@/assets/journey-04-highlights-screen.jpg";
 import journeyBuildingIt from "@/assets/journey-04-building-it.jpg";
 import journeyExhibition from "@/assets/journey-05-exhibition.jpg";
 import journeyDesignEvolution from "@/assets/journey-06-design-evolution.png";
-import journeyFlowSosMap from "@/assets/journey-flow-sos-map.png";
-import journeyFlowTrustNetwork from "@/assets/journey-flow-trust-network.png";
-import journeyFlowTrackingEmergency from "@/assets/journey-flow-tracking-emergency.png";
-import journeyFlowHelperResponse from "@/assets/journey-flow-helper-response.png";
 import journeyLogoLayerDrops from "@/assets/journey-logo-layer-1-drops.png";
 import journeyLogoLayerReproductive from "@/assets/journey-logo-layer-2-reproductive.png";
 import journeyLogoLayerForm from "@/assets/journey-logo-layer-3-form.png";
 import journeyLogoLayerFinal from "@/assets/journey-logo-layer-4-final.png";
-import pathHome from "@/assets/framed-home.png";
+import pathCalendar from "@/assets/framed-calendar.png";
 import pathLog from "@/assets/framed-log.png";
-import pathStayWithMeStart from "@/assets/framed-stay-with-me-start.png";
-import pathStayWithMeLive from "@/assets/framed-stay-with-me-live.png";
+import pathAskSakhi from "@/assets/framed-ask-sakhi.png";
+import pathCare from "@/assets/framed-care.png";
 import { Container, GradientText, PageHero, Section, SectionHeading } from "@/components/ui/section";
 import { SectionNav } from "@/components/ui/section-nav";
 import { TeamCards } from "@/components/ui/team-cards";
@@ -796,15 +792,17 @@ export default function AboutPage() {
 
             <JourneyChapter date="Mid to late 2024" title="Building it">
               A whiteboard split into &ldquo;Need to Done&rdquo; and &ldquo;Completed,&rdquo;
-              filled with sticky notes that read Track Flow, Period Cycle Flow, PCOD Level Flow,
-              Emergency Assistance Flow. Each one got built, tested, and moved across the board.
-              What had been a notebook page became a working app, with a calendar, symptom
-              logging, and predictions that were actually right.
+              filled with sticky notes: Track Flow, Period Cycle Flow, PCOD Level Flow, and a
+              dozen more. Each one got built, tested, and moved across the board. What had been
+              a notebook page became a working app, with a calendar, symptom logging, and
+              predictions that were actually right. Some of those early ideas shipped and are
+              still in Sakhi today. Others were tried, lived in the app for a while, and were
+              taken back out.
             </JourneyChapter>
             <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
               <JourneyPhoto
                 src={journeyKanban}
-                alt="A whiteboard Kanban board split into Need to Done and Completed, with sticky notes for Track Flow, Period Cycle Flow, PCOD Level Flow, Emergency Assistance Flow and more"
+                alt="A whiteboard Kanban board split into Need to Done and Completed, covered in sticky notes for each flow the team had to build, including Track Flow, Period Cycle Flow and PCOD Level Flow"
                 caption="Every feature, tracked from &ldquo;need to do&rdquo; to done."
               />
               <JourneyPhoto
@@ -828,35 +826,6 @@ export default function AboutPage() {
                 src={journeyDesignEvolution}
                 alt="Six real versions of the Sakhi Summary screen side by side, numbered 1 through 5 and Now, showing the design evolving from an early illustrated greeting to the 2025 calendar and cycle summary"
                 caption="In the first build, the Summary screen alone went through six real versions. The one marked Now is from 2025. Sakhi 2 has since been rebuilt again from the ground up."
-              />
-            </div>
-
-            <JourneyChapter date="2024" title="What the flows actually look like">
-              Behind every screen is a flow someone had to design on paper before it was code:
-              what happens when she taps Track, what happens when she taps the emergency button
-              at 2am with no one around. Four of those flows, mapped the way the team actually
-              mapped them.
-            </JourneyChapter>
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <JourneyPhoto
-                src={journeyFlowTrackingEmergency}
-                alt="Two flow diagrams: Daily Tracking Start, going from Open App through Track Tab, Log Period Start, Select Flow Level, Save, to an updated calendar with insights; and Emergency Assistance Crisis, going from Emergency Button through location and requirement selection to contacting a nearby Sakhi, coordination, resolution and feedback"
-                caption="The everyday flow, and the crisis flow, side by side."
-              />
-              <JourneyPhoto
-                src={journeyFlowHelperResponse}
-                alt="Helper Response Notification flow diagram: a notification arrives, the helper requests details, then either declines back to home or accepts, navigates to the location, provides assistance, and finishes"
-                caption="What happens on the other end, for the person who says yes."
-              />
-              <JourneyPhoto
-                src={journeyFlowTrustNetwork}
-                alt="Trust Based Helper Network diagram showing four tiers: Caring for new users with basic verification, Kind after successful helps with positive feedback, Very Kind for consistent availability, and Angel for helpers with community recognition"
-                caption="Helping isn&rsquo;t anonymous. Trust is earned, one request at a time."
-              />
-              <JourneyPhoto
-                src={journeyFlowSosMap}
-                alt="A map visualisation of the emergency assistance feature: a woman requests pads nearby, two people decline, one nearby helper accepts and is on the way"
-                caption="Nearby help, shown the way it actually appears on the map."
               />
             </div>
 
@@ -889,11 +858,11 @@ export default function AboutPage() {
               A friend tells her about Sakhi. Setup takes a minute: her name, a login, roughly
               where her cycle stands, nothing forced. A few days later her period starts. She
               logs the flow and the cramps in a few taps, and over the next weeks Sakhi starts
-              showing her the pattern underneath. One night she leaves a friend&rsquo;s place
-              late. Before she steps out, she opens Stay With Me, says she is going home and
-              when she should be there, and picks the one person she wants watching. They see her
-              moving the whole way. She reaches her door, the walk ends, and they are told she
-              is home.
+              showing her the pattern underneath. When something does not sit right, she asks
+              Sakhi AI about it in her own words, at whatever hour the question turns up, and
+              gets an answer drawn from her own months rather than from a generic article. The
+              appointment she had been putting off finally happens, and she walks into it with
+              the whole history already written down.
             </p>
             <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-4">
               <JourneyPhoto
@@ -903,21 +872,21 @@ export default function AboutPage() {
                 frame={pathFrame}
               />
               <JourneyPhoto
-                src={pathHome}
-                alt="Sakhi's home screen showing the day of her cycle, how she feels today and what to eat"
+                src={pathCalendar}
+                alt="Sakhi's home screen showing the day of her cycle, with her calendar open underneath"
                 caption="Weeks in, Sakhi already knows the pattern."
                 frame={pathFrame}
               />
               <JourneyPhoto
-                src={pathStayWithMeStart}
-                alt="Starting Stay With Me: a destination, the time she will reach by, check-ins, and call buttons for 112, 108 and 181"
-                caption="Heading home late, she starts Stay With Me."
+                src={pathAskSakhi}
+                alt="Ask Sakhi answering a question about working out during a period, using her own cycle history"
+                caption="The question she would never have Googled."
                 frame={pathFrame}
               />
               <JourneyPhoto
-                src={pathStayWithMeLive}
-                alt="Stay With Me during the walk: a map, seven minutes to home, and the person she chose watching over her"
-                caption="The person she chose sees her all the way home."
+                src={pathCare}
+                alt="Be Her Sakhi: what the one person she chose can see, and a button to remove them whenever she likes"
+                caption="If she wants, one person she trusts can understand."
                 frame={pathFrame}
               />
             </div>

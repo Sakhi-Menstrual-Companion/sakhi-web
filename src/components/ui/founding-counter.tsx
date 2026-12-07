@@ -9,7 +9,7 @@ import {
   joinFoundingWaitlist,
   subscribeFoundingCount,
 } from "@/lib/founding";
-import { appStoreLive } from "@/lib/stores";
+import { anyStoreLive } from "@/lib/stores";
 
 type Status = "idle" | "sending" | "joined" | "invalid" | "failed";
 
@@ -90,8 +90,8 @@ export function FoundingCounter() {
 
       {status === "joined" ? (
         <p className="mt-6 text-[14px] text-foreground">
-          {appStoreLive
-            ? "You are on the list. We will write to you when Sakhi is on Android, and with anything new for founding members."
+          {anyStoreLive
+            ? "You are on the list. We will write to you with anything new for founding members, and nothing else."
             : "You are on the list. We will write to you when Sakhi is ready to download."}
         </p>
       ) : full ? null : (
@@ -130,8 +130,8 @@ export function FoundingCounter() {
       )}
 
       <p className="mt-5 text-[12px] text-muted-foreground">
-        {appStoreLive
-          ? "We use it only to tell you when Sakhi reaches Android and what is new for founding members. It is never shown to anyone, and never sold."
+        {anyStoreLive
+          ? "We use it only to tell you what is new for founding members. It is never shown to anyone, and never sold."
           : "We use it only to tell you when Sakhi is ready. It is never shown to anyone, and never sold."}
       </p>
     </div>

@@ -14,15 +14,21 @@ const siteUrl = "https://www.teamsakhi.com";
  * fetching it, which also stops it reading the noindex. For a page already
  * in the index that combination can strand it there as a bare URL, and the
  * order has to be noindex first, disallow only once it has dropped out.
- * That is not the situation here — the domain is not serving yet, so there
+ * That is not the situation here, the domain is not serving yet, so there
  * is nothing indexed to strand.
+ *
+ * /replica is the throwaway layout harness: a rebuild of altadaily.com with
+ * their copy and media, used only to prove the layout code before the Sakhi
+ * theme goes on it. It should be deleted before this site deploys, and it is
+ * disallowed and noindexed in the meantime so it cannot be crawled if it is
+ * still there.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/design-system", "/about"],
+      disallow: ["/design-system", "/about", "/replica"],
     },
     sitemap: `${siteUrl}/sitemap.xml`,
   };

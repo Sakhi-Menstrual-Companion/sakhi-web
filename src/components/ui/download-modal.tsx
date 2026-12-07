@@ -4,9 +4,9 @@ import Image from "next/image";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import screenHome from "@/assets/app2-home.png";
+import screenCalendar from "@/assets/app2-calendar.png";
 import screenLog from "@/assets/app2-log.png";
-import screenStayWithMe from "@/assets/app2-stay-with-me-live.png";
+import screenAskSakhi from "@/assets/app2-ask-sakhi.png";
 
 import { appStoreLive, appStoreUrl, playStoreLive, playStoreUrl } from "@/lib/stores";
 
@@ -52,7 +52,7 @@ function ScreenshotFan() {
         className={cn(tile, "top-7 left-1/2 translate-x-[30%] rotate-10")}
         aria-hidden="true"
       >
-        <Image src={screenStayWithMe} alt="" className="h-auto w-full" sizes="96px" />
+        <Image src={screenAskSakhi} alt="" className="h-auto w-full" sizes="96px" />
       </div>
       <div
         className={cn(
@@ -60,7 +60,7 @@ function ScreenshotFan() {
           "top-1 left-1/2 w-28 -translate-x-1/2 shadow-[0_20px_40px_rgba(0,0,0,0.16)]"
         )}
       >
-        <Image src={screenHome} alt="Sakhi's home screen, showing the day of her cycle and her calendar" className="h-auto w-full" sizes="112px" />
+        <Image src={screenCalendar} alt="Sakhi's home screen, showing the day of her cycle and her calendar" className="h-auto w-full" sizes="112px" />
       </div>
     </div>
   );

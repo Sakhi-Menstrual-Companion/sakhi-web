@@ -4,10 +4,10 @@ import { ShieldCheck, Smartphone } from "lucide-react";
 
 import photoLivingRoom from "@/assets/lifestyle-living-room.jpg";
 import homeScreenMockup from "@/assets/product-home-screen-mockup.png";
-import screenHome from "@/assets/app2-home.png";
+import screenCalendar from "@/assets/app2-calendar.png";
 import screenLog from "@/assets/app2-log.png";
 import screenAskSakhi from "@/assets/app2-ask-sakhi.png";
-import screenStayWithMe from "@/assets/app2-stay-with-me-live.png";
+import screenCare from "@/assets/app2-care.png";
 import { Link } from "next-view-transitions";
 import { Container, GradientText, PageHero, Section, SectionHeading } from "@/components/ui/section";
 import { FeatureGallery } from "@/components/ui/feature-gallery";
@@ -15,7 +15,7 @@ import { FeatureGallery } from "@/components/ui/feature-gallery";
 export const metadata: Metadata = {
   title: "Features - Sakhi",
   description:
-    "Everything Sakhi does. Cycle tracking, Sakhi AI, Be Her Sakhi, Stay With Me on iPhone and Apple Watch, the Doctor Report, and more, all in one calm app.",
+    "Everything Sakhi does. Cycle tracking, symptom and mood logs, Sakhi AI, Be Her Sakhi, the Doctor Report and the Apple Watch app, all in one calm app. Free on iPhone and Android.",
   alternates: { canonical: "/product" },
 };
 
@@ -85,10 +85,10 @@ export default function ProductPage() {
             {/* Sakhi 2.0.3 in its demo mode, captured 2026-09-20 for the store listing
                 (01-HQ/04-Design/Branding/07-App-Store-Assets/2026-09-20-Store-Screenshots). */}
             {[
-              { src: screenHome, alt: "Sakhi's home screen on day 2 of her period, with how she feels today and what to eat" },
+              { src: screenCalendar, alt: "Sakhi's home screen on day 2 of her period, with her September calendar open underneath" },
               { src: screenLog, alt: "Logging a day in Sakhi: flow intensity, then symptoms such as cramps, acne and headache" },
               { src: screenAskSakhi, alt: "Ask Sakhi answering a question about working out during her period, using her own cycle history" },
-              { src: screenStayWithMe, alt: "Stay With Me: a map of her walk home, seven minutes left, with the person she chose watching over her" },
+              { src: screenCare, alt: "Be Her Sakhi: what the one person she chose can see, and a button to remove them whenever she likes" },
             ].map((shot) => (
               <div key={shot.alt} className="overflow-hidden rounded-panel border-[5px] border-white">
                 <Image src={shot.src} alt={shot.alt} className="h-auto w-full" sizes="(max-width: 640px) 50vw, 22vw" />

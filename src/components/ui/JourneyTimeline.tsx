@@ -12,7 +12,8 @@ const milestones = [
   { date: "June 2025",      label: "App Store launch",        desc: "First public release. Real women downloading and trusting Sakhi for the first time." },
   { date: "September 2025", label: "Apple Success Story",     desc: "Apple photographs Karan on campus for its College Students success stories. The page is live on apple.com." },
   { date: "May 2026",       label: "Karan returns",           desc: "At the university's request, Karan comes back to Sakhi and starts rebuilding it as Sakhi 2." },
-  { date: "September 2026", label: "Sakhi 2 on the App Store", desc: "Rebuilt from the ground up, with Stay With Me and an Apple Watch app. Version 2.0.3 went live on 22 September." },
+  { date: "September 2026", label: "Sakhi 2 on the App Store", desc: "Rebuilt from the ground up, with Sakhi AI and an Apple Watch app. Version 2.0.3 went live on 22 September." },
+  { date: "November 2026",  label: "Sakhi on Google Play",     desc: "The Android app goes live as com.rachna.sakhi, so Sakhi is no longer only for women who own an iPhone." },
 ];
 
 export default function JourneyTimeline() {

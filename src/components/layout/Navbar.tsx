@@ -85,6 +85,20 @@ export default function Navbar() {
   const pillRef = useRef<HTMLElement>(null);
   const glass = useLiquidGlass(pillRef);
 
+  /* The homepage opens on a full-bleed black hero, so the bar has to be the
+     dark variant there or it is a white pill floating on black. Keyed off
+     the route rather than off what is under the bar, because measuring the
+     colour behind a fixed element every frame is a scroll listener doing a
+     designer's job. Any other page that gets a black hero goes in here. */
+  const onDark = pathname === "/";
+
+  /* The liquid-glass shader samples the page behind the bar and draws it to
+     its own canvas. On the dark hero that sampled content is near-black, and
+     the scrim it needs is white, so the two fight: the result is a milky
+     rectangle over the hero. The dark bar uses plain CSS translucency
+     instead, which is also what the reference does. */
+  const useGlass = glass && !onDark;
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -140,34 +154,45 @@ export default function Navbar() {
           // and stayed that wide after Community was cut to two, which
           // left the pill's resting width unchanged while its content
           // shrank — a lot of empty glass between the logo and the links.
-          "fixed inset-x-4 top-4 z-[100] mx-auto flex h-[52px] max-w-200 items-center",
-          "justify-between rounded-full pr-2 pl-4",
+          /* The reference's own bar, measured off it at 1440px: the pill is
+             1024 wide (`max-w-screen-lg`), 64 tall, and sits 16 from the top
+             inside a 96px fixed nav. `p-3 pl-6` is what gives it that
+             height, so the height is not set here. Below md it goes
+             full-bleed with `px-4` and no fill, which is also theirs. */
+          "fixed inset-x-0 top-4 z-[100] mx-auto flex max-w-screen-lg items-center md:h-16",
+          "justify-between px-4 md:rounded-full md:p-3 md:pl-6",
           // A light bar on a white page has no silhouette of its own, so the
           // hairline is doing real work here, not decoration. The dark bar
-          // never needed one.
-          "border border-black/[0.06]",
+          // has none, which is the reference's own treatment.
+          onDark ? "md:border md:border-white/10" : "md:border md:border-black/[0.06]",
           "transition-[background-color,backdrop-filter,box-shadow] duration-[240ms] ease-[cubic-bezier(0.28,0.11,0.32,1)]",
-          glass
+          /* The reference's own bar: `bg-[#FFFFFF]/[0.24] backdrop-blur-[48px]`
+             on black. Taken down to 0.12 here because Sakhi's hero sits on
+             pure #000 rather than their near-black, and 0.24 over #000 reads
+             as a light grey slab rather than as glass. */
+          onDark && "shadow-none md:bg-white/[0.12] md:backdrop-blur-[48px]",
+          useGlass
             ? // The shader draws to a canvas the library injects at
               // `z-index:-1`, which paints *behind* this element's own
               // background. Any background here would simply cover it, so
               // the CSS glass has to come off entirely and the scrim below
               // takes over the job of keeping the text readable.
               "bg-transparent shadow-none backdrop-blur-none backdrop-saturate-100"
-            : cn(
+            : !onDark &&
+              cn(
                 // Light frosted, the same shape as Apple's localnav recipe
                 // (--localnav-background: 80% fill, saturate(180%) blur(20px),
                 // 240ms on a custom curve) but inverted to white. The bar used
                 // to be charcoal — rgb(22,22,23) at 80% — which is why the
                 // numbers below are the ones they are.
-                "bg-[rgba(255,255,255,0.72)] backdrop-blur-[20px] backdrop-saturate-180",
+                "max-md:rounded-full max-md:bg-[rgba(255,255,255,0.88)] md:bg-[rgba(255,255,255,0.72)] backdrop-blur-[20px] backdrop-saturate-180",
                 scrolled
-                  ? "bg-[rgba(255,255,255,0.88)] shadow-[0_10px_30px_rgba(0,0,0,0.08)]"
+                  ? "md:bg-[rgba(255,255,255,0.88)] md:shadow-[0_10px_30px_rgba(0,0,0,0.08)]"
                   : "shadow-none"
               )
         )}
       >
-        {glass && (
+        {useGlass && (
           // Refraction alone is not a contrast guarantee. Clear glass would
           // put this bar's text straight onto whatever is passing underneath,
           // which on /about is a near-black section. This scrim is what keeps
@@ -191,7 +216,7 @@ export default function Navbar() {
           aria-label="Sakhi home"
           className="relative z-10 flex items-center gap-2 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         >
-          <SakhiLogo size={26} tone="dark" />
+          <SakhiLogo size={29} tone={onDark ? "light" : "dark"} />
         </Link>
 
         <div className="relative z-10 hidden items-center gap-0.5 sm:flex">
@@ -209,9 +234,13 @@ export default function Navbar() {
                   // /80 rather than the /70 the white version used. At 13px
                   // these need 4.5:1, and the bar has to hold that over a
                   // near-black section too, where /70 drops under it.
-                  active
-                    ? "font-semibold text-foreground"
-                    : "font-normal text-foreground/80 hover:text-foreground"
+                  onDark
+                    ? active
+                      ? "font-semibold text-white"
+                      : "font-normal text-white/70 hover:text-white"
+                    : active
+                      ? "font-semibold text-foreground"
+                      : "font-normal text-foreground/80 hover:text-foreground"
                 )}
               >
                 {link.label}
@@ -253,15 +282,15 @@ export default function Navbar() {
               bar itself stays light glass over it — see the note on the
               sheet. */}
           <span
-            className="block h-0.5 w-[22px] rounded-full bg-foreground transition-transform duration-(--duration-base) ease-(--ease-out-soft)"
+            className={cn("block h-0.5 w-[22px] rounded-full transition-transform duration-(--duration-base) ease-(--ease-out-soft)", onDark ? "bg-white" : "bg-foreground")}
             style={{ transform: menuOpen ? "translateY(7px) rotate(45deg)" : undefined }}
           />
           <span
-            className="block h-0.5 w-[22px] rounded-full bg-foreground transition-opacity duration-(--duration-fast)"
+            className={cn("block h-0.5 w-[22px] rounded-full transition-opacity duration-(--duration-fast)", onDark ? "bg-white" : "bg-foreground")}
             style={{ opacity: menuOpen ? 0 : 1 }}
           />
           <span
-            className="block h-0.5 w-[22px] rounded-full bg-foreground transition-transform duration-(--duration-base) ease-(--ease-out-soft)"
+            className={cn("block h-0.5 w-[22px] rounded-full transition-transform duration-(--duration-base) ease-(--ease-out-soft)", onDark ? "bg-white" : "bg-foreground")}
             style={{ transform: menuOpen ? "translateY(-7px) rotate(-45deg)" : undefined }}
           />
         </button>

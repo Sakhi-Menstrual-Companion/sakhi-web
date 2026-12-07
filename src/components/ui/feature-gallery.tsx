@@ -8,7 +8,6 @@ import lifestyleSakhiAiChat from "@/assets/lifestyle-sakhi-ai-chat.jpg";
 import lifestyleDayOneCalendar from "@/assets/lifestyle-day-one-calendar.jpg";
 import framedLog from "@/assets/framed-log.png";
 import framedCare from "@/assets/framed-care.png";
-import framedStayWithMeStart from "@/assets/framed-stay-with-me-start.png";
 import framedWatchToday from "@/assets/framed-watch-today.png";
 import {
   Dialog,
@@ -117,7 +116,7 @@ const features: Feature[] = [
   },
   {
     title: "Apple Watch",
-    desc: "See your day at a glance, log flow in a tap, and run Stay With Me from your wrist, so you do not have to hold your phone out on the walk home. When the walk is on, one tap tells the person you chose that you are okay.",
+    desc: "See your day at a glance and log flow in a tap, without picking up your phone. Where you are in your cycle, how many days are left, and a way to record the day you are having, all from your wrist.",
     image: framedWatchToday,
     imageFit: "contain",
     imageAlt: "Sakhi on Apple Watch: Today, 18 days until next period, follicular phase, and a plus button to log",
@@ -125,7 +124,7 @@ const features: Feature[] = [
     headline: "Sakhi, on your wrist.",
     body: [
       "The watch shows where you are in your cycle and lets you log flow without picking up your phone.",
-      "It also runs Stay With Me. You can start the walk, see how long is left, check in with one tap, and say you are home, all from your wrist.",
+      "It reads from the same history as the app, so a day logged on your wrist is in your calendar and your Doctor Report straight away, with nothing to sync by hand.",
     ],
   },
   {
@@ -149,20 +148,6 @@ const features: Feature[] = [
     body: [
       "Sakhi AI answers using your own cycle data and symptom history, not generic health tips written for nobody in particular. You can ask it plainly, in your own words, at whatever hour the question turns up.",
       "It does not diagnose. It explains what it is seeing in your logs, and it tells you when something is worth taking to a doctor.",
-    ],
-  },
-  {
-    title: "Stay With Me",
-    desc: "Walking home late, or getting a ride? Say where you are going and by when. Until you get there, the person you choose can see you moving, and if you are not there in time, their phone rings. Your location is shared only while the walk is on.",
-    image: framedStayWithMeStart,
-    imageFit: "contain",
-    imageAlt:
-      "Starting Stay With Me: a map, a destination search, the time she will reach by, check-ins every ten minutes, and call buttons for 112, 108 and 181",
-    imageLabel: "Stay With Me, starting a walk home",
-    headline: "Walk home with someone watching over you.",
-    body: [
-      "Say where you are going and by when. Until you get there, the person you choose can see you moving. Reaching your place ends the walk and lets them know you arrived. They can also ask to stay with you, and you decide whether to accept.",
-      "If you are not there in time, their phone rings, so someone knows before you have to ask. Your location stops being shared the moment the walk ends, and 112, 108 and 181 are one tap away on the same screen. Sakhi is not an emergency service.",
     ],
   },
   {

@@ -42,6 +42,12 @@ const buttonVariants = cva(
            that button text needs. Deep Pink carries white at 5.22:1. */
         default: "bg-secondary text-secondary-foreground hover:bg-[#b8005f] active:bg-[#9d0051]",
         secondary: "bg-secondary text-secondary-foreground hover:bg-[#b8005f] active:bg-[#9d0051]",
+        /* Sakhi's ink as a pill. The primary action on the homepage, where a
+           pink button would be the fourth pink thing in the same screenful
+           and stop reading as the one thing to press. Ink is a Sakhi colour,
+           not a borrowed neutral: #050406 is the same black the dark bands
+           and the wordmark use. */
+        ink: "bg-ink text-white hover:bg-ink-raised active:bg-ink-raised-hover",
         /* White pill on a dark section. Hover/active step down the same
            surface ladder the cards use, rather than inventing two more greys. */
         light: "bg-white text-ink hover:bg-muted active:bg-surface-sunken",

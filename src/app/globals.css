@@ -10,77 +10,150 @@
    the stylesheet. Values are Sakhi's documented palette.
    --------------------------------------------------------------------------- */
 :root {
-  --radius: 0.75rem;
+  /* =========================================================================
+     SAKHI TOKENS, TAKEN FROM THE APP.
+
+     Every value below is the app's own, not a web invention. The sources are
+     the two files the repo treats as authoritative:
+
+       colours  SakhiCore/src/commonMain/kotlin/team/sakhi/design/SakhiColorSystem.kt
+       scales   02-Platforms/01-iOS/SakhiApp/DesignSystem/SakhiDesignSystem.swift
+
+     Pulled 2026-11-16 with `01-AI/tools/extract_design_tokens.py`. Each line
+     names the token it came from, so the next person can check it rather than
+     trust it. If a value here and the app disagree, the app wins and this
+     file is the one that is wrong (LINK-INDEX.md: "website CSS custom
+     properties should not drift from the app palette").
+
+     What changed when this was done: the site had been carrying
+     `--secondary: #d4006e`, a web-only deep pink that exists nowhere in the
+     app. The app's is `#BB2968` and it reads better anyway, 5.79:1 on white
+     against the old 5.22:1. Several greys were likewise invented; they are
+     now groupA's real tints, which are faintly warm rather than neutral.
+     ========================================================================= */
+
+  /* ---- Brand, SakhiColors.groupF ---------------------------------------
+     The seven tokens the app itself calls BRAND_*, via SakhiUIColors. */
+  --primary: #f61887;              /* groupF.brand1   BRAND_PINK, both modes */
+  --primary-foreground: #ffffff;
+  --secondary: #bb2968;            /* groupF.brand2   BRAND_DEEP_ROSE_LIGHT */
+  --secondary-foreground: #ffffff;
+  --button-fill: #f4e4ea;          /* groupF.brand3   BRAND_BUTTON_FILL_LIGHT */
+  --accent: #f8e5ec;               /* groupF.brand4   BRAND_LIGHT_PINK_LIGHT */
+  --background-shell: #f8f2f4;     /* groupF.brand5   BRAND_BG_LIGHT */
+  --success: #34c759;              /* groupF.confirm  BRAND_CONFIRM */
+  --period: #f36080;               /* groupF.periodRed */
+
+  /* ---- The resting pink world, SakhiColors.groupA.light -----------------
+     groupA is what the app shows in the follicular and luteal phases, which
+     is most of a month, so it is the app's default surface ladder. */
+  --plum: #6c1643;                 /* groupA.light.level1  phase primary */
+  --rose-deep: #b4236b;            /* groupA.light.level2  phase accent */
+  --rose: #c6387c;                 /* groupA.light.level3  phase ring */
+  --rose-mid: #dc548f;             /* groupA.light.level5  gradient top */
+  --rose-soft: #e891b6;            /* groupA.light.level6  phase secondary */
+  --tint-strong: #f3cbe2;          /* groupA.light.level7  tile fill */
+  --tint: #f7e8f1;                 /* groupA.light.level8  bg bottom */
+  --accent-soft: #fde9f3;          /* groupA.light.level9  phase surface */
+  --muted: #f8ecf5;                /* groupA.light.level10 bg mid */
+  --accent-faint: #fdeff7;         /* groupA.light.level11 bg top */
+  --background-blush: #fdeff7;     /* groupA.light.level11 */
+  --paper: #fefcfe;                /* groupA.light.level13 */
+  --border: #efe5ea;               /* groupA.light.level16 */
+  --input: #efe5ea;                /* groupA.light.level16 */
+  --surface-sunken: #e8dde2;       /* groupA.light.level17 */
+  --chip: #f4e4ea;                 /* groupF.brand3, the app's button fill */
+  --chip-foreground: #6c1643;      /* groupA.light.level1 */
 
   --background: #ffffff;
-  /* Background Blush, from the documented palette */
-  --background-blush: #f8f2f4;
-  /* The app shell ground behind every page */
-  --background-shell: #fbf9fb;
-  --foreground: #1d1d1f;
-  /* The lighter grey the emphasised clause of a headline resolves into.
-     #a6a09c read at only 2.58:1 on white, below even the large-text bar. */
-  --headline-muted: #726c75;
-
   --card: #ffffff;
-  --card-foreground: #1d1d1f;
+  --card-foreground: #000000;
 
-  /* Primary Pink — the brand accent */
-  --primary: #f61887;
-  --primary-foreground: #ffffff;
+  /* ---- Text, DS.Colors --------------------------------------------------
+     The app sets body text with UIColor.label, which is pure black in light
+     mode, and captions with `readableSecondaryLabel`, which is documented
+     there as the label colour at 62% precisely because Apple's own
+     secondaryLabel measures 3.4:1 and fails. #616161 is that 62%, 5.74:1. */
+  --foreground: #000000;           /* DS.Colors.label */
+  --muted-foreground: #616161;     /* DS.Colors.readableSecondaryLabel, 62% */
+  --headline-muted: #8a7a82;       /* the same idea, warmed into groupA */
+  --accent-foreground: #6c1643;    /* groupA.light.level1 */
 
-  /* Deep Pink — hover/pressed, and text on light surfaces where 4.5:1 matters */
-  --secondary: #d4006e;
-  --secondary-foreground: #ffffff;
-
-  /* Panels and media surfaces, the ladder that keeps white UI legible */
-  --muted: #f1ecf0;
-  /* #6e6e73 hit only 4.35:1 on the --muted card fill, just under AA. Darkened
-     six steps to clear 4.5 on both --muted (4.75:1) and white (5.54:1). */
-  --muted-foreground: #68686d;
-  --surface-sunken: #e9e2e7;
-
-  --accent: #f8e5ec;
-  --accent-foreground: #6b3a52;
-  /* The faintest blush, for icon chips sitting on a muted card */
-  --accent-soft: #fdeaf3;
-  /* A hair cooler, for label pills on white */
-  --accent-faint: #fdeff6;
-
-  /* Neutral chip, for metadata that should not read as brand */
-  --chip: #f2eef2;
-  --chip-foreground: #4a4a4f;
-
-  /* Light pink for accent text on dark fills, where --primary fails contrast */
-  --primary-soft: #ff77b9;
-
-  --destructive: #dc2626;
-  --border: #ece7ea;
-  --input: #ece7ea;
-  --ring: #f61887;
-
-  /* Dark sections */
-  --ink: #050406;
+  /* ---- Dark, from the app's own dark values -----------------------------
+     The app's dark background is pure black (BRAND_BG_DARK, "Apple Fitness"
+     per the comment in SakhiColorSystem.kt) and its dark card fill is a deep
+     rose-tinted surface rather than a grey. */
+  --ink: #000000;                  /* BRAND_BG_DARK */
   --ink-foreground: #ffffff;
   --ink-muted: rgba(255, 255, 255, 0.6);
-  /* A dark card lifted off a light section, not the full-bleed hero black */
-  --ink-raised: #1d1219;
-  --ink-raised-hover: #2a1b25;
+  --ink-raised: #2c1a22;           /* BRAND_LIGHT_PINK_DARK, card fill dark */
+  --ink-raised-hover: #3d1e2e;     /* BRAND_BUTTON_FILL_DARK */
+  --primary-soft: #d85e9c;         /* BRAND_DEEP_ROSE_DARK, rose on dark */
 
-  /* Elevation. Tinted toward deep pink so shadows read warm, never grey.
-     Named --elevation-* not --shadow-*: Tailwind v4 owns the --shadow-*
+  --destructive: #c62338;          /* groupB.light.level2 */
+  --ring: #f61887;                 /* groupF.brand1 */
+
+  /* ---- The four phases, SakhiColors.<phase> ----------------------------
+     The app paints the whole screen by cycle phase. These are the light
+     fills and accents it uses, and they are the only place this site has
+     any colour that is not pink: the teal is the app's ovulation hue, not a
+     decorative choice. */
+  --phase-menstrual-fill: #ffd5e6; /* menstrual.secondary  groupB.light.level13 */
+  --phase-menstrual-ink: #c62338;  /* menstrual.chart      groupB.light.level2  */
+  --phase-follicular-fill: #f3cbe2;/* follicular.tileFill  groupA.light.level7  */
+  --phase-follicular-ink: #b4236b; /* follicular.accent    groupA.light.level2  */
+  --phase-ovulation-fill: #daf0ec; /* ovulation.surface    groupC.light.level7  */
+  --phase-ovulation-ink: #007a7a;  /* ovulation.primary    groupC.light.level1  */
+  --phase-luteal-fill: #f7e8f1;    /* luteal.bgBot         groupA.light.level8  */
+  --phase-luteal-ink: #6c1643;     /* luteal.primary       groupA.light.level1  */
+
+  /* The app's screen wash for the follicular and luteal weeks. Three stops,
+     top to bottom, exactly as PhaseBackground draws them. */
+  --phase-bg-top: #fdeff7;         /* follicular.bgTop  groupA.light.level11 */
+  --phase-bg-mid: #f8ecf5;         /* follicular.bgMid  groupA.light.level10 */
+  --phase-bg-bot: #f7e8f1;         /* follicular.bgBot  groupA.light.level8  */
+
+  /* ---- Radius, DS.Radius ------------------------------------------------
+     The app has exactly five. No sixth value is invented here. */
+  --radius: 0.75rem;               /* 12 = DS.Radius.systemCard */
+  --ds-radius-system: 12px;        /* DS.Radius.systemCard */
+  --ds-radius-onboarding: 16px;    /* DS.Radius.onboardingCard */
+  --ds-radius-glass: 24px;         /* DS.Radius.glassCard */
+  --ds-radius-badge: 10px;         /* DS.Radius.iconBadge */
+  --ds-radius-sheet: 40px;         /* DS.Radius.bottomSheet */
+
+  /* ---- Spacing, DS.Spacing ---------------------------------------------
+     A 4pt grid and the app's named slots. The comment in the Swift file is
+     explicit: "4pt grid — no other values". */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-s: 12px;
+  --space-m: 16px;
+  --space-ml: 20px;
+  --space-l: 24px;
+  --space-xl: 28px;
+  --space-xxl: 32px;
+  --space-xxxl: 40px;
+  --space-max: 48px;
+  --space-screen: 24px;            /* DS.Spacing.screenHorizontal */
+  --space-card-h: 18px;            /* DS.Spacing.cardHorizontal */
+  --space-card-v: 20px;            /* DS.Spacing.cardVertical */
+  --space-between-cards: 12px;     /* DS.Spacing.betweenCards */
+
+  /* ---- Elevation --------------------------------------------------------
+     Tinted toward the brand plum so a shadow reads warm, never grey. Named
+     --elevation-* and not --shadow-*: Tailwind v4 owns the --shadow-*
      namespace, so a raw var of that name would self-reference in @theme. */
   --elevation-card:
-    0 12px 34px rgba(163, 22, 84, 0.1),
-    0 2px 6px rgba(163, 22, 84, 0.05);
+    0 12px 34px rgba(108, 22, 67, 0.1),
+    0 2px 6px rgba(108, 22, 67, 0.05);
   --elevation-card-hover:
-    0 16px 40px rgba(163, 22, 84, 0.13),
-    0 2px 6px rgba(163, 22, 84, 0.06);
+    0 16px 40px rgba(108, 22, 67, 0.14),
+    0 2px 6px rgba(108, 22, 67, 0.06);
 
-  /* ---- Motion -------------------------------------------------------------
-     Apple's easing is a long, soft decelerate: things arrive rather than snap.
-     Durations stay in the 200-600ms band; anything faster reads mechanical,
-     anything slower reads sluggish. */
+  /* ---- Motion -----------------------------------------------------------
+     A long, soft decelerate: things arrive rather than snap. Durations stay
+     in the 200-600ms band; faster reads mechanical, slower reads sluggish. */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
   --duration-fast: 180ms;
@@ -124,74 +197,151 @@
   --color-ink-raised: var(--ink-raised);
   --color-ink-raised-hover: var(--ink-raised-hover);
 
+  /* The rest of the app's palette, as utilities. */
+  --color-plum: var(--plum);
+  --color-rose-deep: var(--rose-deep);
+  --color-rose: var(--rose);
+  --color-rose-mid: var(--rose-mid);
+  --color-rose-soft: var(--rose-soft);
+  --color-tint: var(--tint);
+  --color-tint-strong: var(--tint-strong);
+  --color-paper: var(--paper);
+  --color-button-fill: var(--button-fill);
+  --color-success: var(--success);
+  --color-period: var(--period);
+
+  --color-phase-menstrual-fill: var(--phase-menstrual-fill);
+  --color-phase-menstrual-ink: var(--phase-menstrual-ink);
+  --color-phase-follicular-fill: var(--phase-follicular-fill);
+  --color-phase-follicular-ink: var(--phase-follicular-ink);
+  --color-phase-ovulation-fill: var(--phase-ovulation-fill);
+  --color-phase-ovulation-ink: var(--phase-ovulation-ink);
+  --color-phase-luteal-fill: var(--phase-luteal-fill);
+  --color-phase-luteal-ink: var(--phase-luteal-ink);
+
+  /* Radius utilities, one per value the app actually has. `--radius-card`
+     and `--radius-panel` are kept as aliases because the rest of the site
+     already references them; they now resolve to the app's figures rather
+     than to the 14 and 28 the website had made up. */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 8px);
-  /* The site's own card radii. Deliberately restrained: the design reference
-     calls 24px-on-everything a template tell, so cards sit at 14 and the one
-     full-bleed inset panel gets 28. */
-  --radius-card: 14px;
-  --radius-panel: 28px;
+  --radius-xl: var(--ds-radius-onboarding);
+  --radius-card: var(--ds-radius-system);
+  --radius-panel: var(--ds-radius-glass);
+  --radius-glass: var(--ds-radius-glass);
+  --radius-badge: var(--ds-radius-badge);
+  --radius-sheet: var(--ds-radius-sheet);
+
+  /* Spacing utilities on the app's 4pt grid, so a page can say
+     `p-card-v` / `gap-between-cards` and land on the app's own figure. */
+  --spacing-xxs: var(--space-xxs);
+  --spacing-xs: var(--space-xs);
+  --spacing-s: var(--space-s);
+  --spacing-m: var(--space-m);
+  --spacing-ml: var(--space-ml);
+  --spacing-l: var(--space-l);
+  --spacing-xl: var(--space-xl);
+  --spacing-xxl: var(--space-xxl);
+  --spacing-xxxl: var(--space-xxxl);
+  --spacing-max: var(--space-max);
+  --spacing-screen: var(--space-screen);
+  --spacing-card-h: var(--space-card-h);
+  --spacing-card-v: var(--space-card-v);
+  --spacing-between-cards: var(--space-between-cards);
 
   --shadow-card: var(--elevation-card);
   --shadow-card-hover: var(--elevation-card-hover);
 
   --ease-soft: var(--ease-out-soft);
 
-  /* ---- Display type scale -------------------------------------------------
-     Fluid, and paired with its own leading, tracking and weight so a size
-     utility carries the whole treatment. Two rules from Apple's type, both
-     face-independent:
+  /* ---- Type scale, DS.Typography ---------------------------------------
+     The app's fifteen roles are the scale. Its sizes, in order, are
+     12 footer · 13 caption · 14 cardDescription · 15 body · 17 cardTitle and
+     buttonLabel · 20 sectionHeader · 22 valueUnit · 26 introTitle ·
+     28 screenTitle · 64 largeValue. Every one of them is Lato, and every
+     title role in the app is bold.
 
-       - negative tracking on large sizes only, easing back to 0 by body size
-       - leading tightens as size grows: 1.05 at display, 1.5 at body
+     So the headings here are 700, not the 500 the website had been using.
+     That 500 was a web-only decision; the app sets `.lato(28, .bold)` and
+     a site that claims to share its design system should not quietly set
+     its headlines two weights lighter.
 
-     Weight is 500, not 700. A bold display headline is the single strongest
-     "generated template" signal, and Lato 700 at 60px is very heavy; 500 lets
-     size carry the hierarchy instead. See design-reference/DESIGN-LANGUAGE.md.
+     Two honest additions, both marked, because a marketing page needs sizes
+     a phone screen never does:
+
+       1. The app jumps straight from 28 (screenTitle) to 64 (largeValue)
+          with nothing between, since no phone screen wants 40px type. The
+          display and h1 steps below fill that gap and are anchored on the
+          app's own two ends: nothing goes above 64 or below 28.
+       2. SwiftUI sets no tracking, and Lato at 64px on a 1440px screen
+          reads loose without a little. -0.02em on the display sizes only,
+          easing to 0 by body size.
      --------------------------------------------------------------------- */
-  --text-display: clamp(2.75rem, 1.55rem + 4.8vw, 4.5rem); /* 44 -> 72 */
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.03em;
-  --text-display--font-weight: 500;
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4rem); /* 40 -> 64 largeValue */
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.022em;
+  --text-display--font-weight: 700;
 
-  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); /* 36 -> 56 */
+  --text-h1: clamp(2rem, 1.5rem + 2vw, 3rem); /* 32 -> 48 */
   --text-h1--line-height: 1.08;
-  --text-h1--letter-spacing: -0.028em;
-  --text-h1--font-weight: 500;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
 
-  --text-h2: clamp(1.75rem, 1.25rem + 2vw, 2.75rem); /* 28 -> 44 */
+  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); /* 28 screenTitle -> 40 */
   --text-h2--line-height: 1.12;
-  --text-h2--letter-spacing: -0.024em;
-  --text-h2--font-weight: 500;
+  --text-h2--letter-spacing: -0.018em;
+  --text-h2--font-weight: 700;
 
-  --text-h3: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); /* 22 -> 28 */
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); /* 20 sectionHeader -> 26 introTitle */
   --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.018em;
-  --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: -0.012em;
+  --text-h3--font-weight: 700;
 
-  --text-h4: 1.1875rem; /* 19 */
-  --text-h4--line-height: 1.35;
-  --text-h4--letter-spacing: -0.012em;
-  --text-h4--font-weight: 600;
+  --text-h4: 1.0625rem; /* 17 = DS.Typography.cardTitle */
+  --text-h4--line-height: 1.32;
+  --text-h4--letter-spacing: -0.006em;
+  --text-h4--font-weight: 700;
 
-  /* The one line of copy under a heading. Larger and calmer than body. */
-  --text-lead: clamp(1.0625rem, 0.98rem + 0.42vw, 1.3125rem); /* 17 -> 21 */
+  /* The one line of copy under a heading: cardTitle's size at body weight,
+     stepping up to valueUnit's 22 on a wide screen. */
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.42vw, 1.375rem); /* 17 -> 22 valueUnit */
   --text-lead--line-height: 1.5;
-  --text-lead--letter-spacing: -0.011em;
+  --text-lead--letter-spacing: 0;
   --text-lead--font-weight: 400;
 
-  /* Small type gets positive tracking, which is what keeps it calm rather
-     than cramped. This is the eyebrow/label size. */
-  --text-label: 0.6875rem; /* 11 */
-  --text-label--line-height: 1.45;
-  --text-label--letter-spacing: 0.07em;
-  --text-label--font-weight: 600;
+  --text-body: 0.9375rem; /* 15 = DS.Typography.body */
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
 
+  --text-card-desc: 0.875rem; /* 14 = DS.Typography.cardDescription */
+  --text-card-desc--line-height: 1.55;
+  --text-card-desc--font-weight: 400;
+
+  --text-caption: 0.8125rem; /* 13 = DS.Typography.caption */
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+
+  /* The eyebrow. The app's smallest role is footer at 12, so this is 12 with
+     the uppercase tracking a label needs, rather than the 11 the website had
+     invented below the app's floor. */
+  --text-label: 0.75rem; /* 12 = DS.Typography.footer */
+  --text-label--line-height: 1.45;
+  --text-label--letter-spacing: 0.1em;
+  --text-label--font-weight: 700;
+
+  
 /* tailwind.config.ts is not auto-loaded in Tailwind v4, so the font has to be
    mapped here. Without this, body.font-sans wins over the body rule below and
-   the whole site silently falls back to system-ui instead of Lato. */  --font-sans: var(--font-body), var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+   the whole site silently falls back to system-ui instead of Lato.
+
+   Lato, and only Lato. The site used to set Inter for body copy and Lato for
+   headings, which is two typefaces doing one job: at the sizes this site
+   actually uses the two are close enough that the switch reads as a rendering
+   bug rather than a decision. Lato is the face Sakhi's own app and brand
+   material use, it carries 300 through 900, and its slightly humanist round
+   shapes are warmer than Inter's grotesque ones, which matters on a page
+   about someone's body. Karan, 2026-11-16. */  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -230,7 +380,7 @@
 
   body {
     color: var(--foreground);
-    font-family: var(--font-body), var(--font-lato), 'Lato', sans-serif;
+    font-family: var(--font-lato), 'Lato', ui-sans-serif, system-ui, sans-serif;
     line-height: 1.6;
     /* iOS Safari inflates text in the orientation it thinks needs it, which
        breaks a fluid clamp() scale. */
@@ -248,24 +398,21 @@
 
   ::selection { background: rgba(246, 24, 135, 0.12); color: var(--foreground); }
 
-  /* Lato on headlines. Type selector so every page inherits one treatment.
-     Lato is already the body face on the inner pages, so this puts the whole
-     site on a single typeface rather than a serif display face on top.
-
-     Weight 500, down from 700. This is the highest-leverage single change in
-     the redesign: it is what separates a designed page from a generated one.
-     A `font-*` utility on the element still wins, so a heading that genuinely
-     needs weight can ask for it. */
-  h1, h2 {
+  /* Lato on headlines, at the weight the app sets them.
+     Every title role in DS.Typography is `.bold`: screenTitle, introTitle,
+     sectionHeader, cardTitle, buttonLabel, largeValue. The website had been
+     running 500 on h1 and h2, which is a weight the app does not own at all
+     (it ships Lato-Light, Lato-Regular and Lato-Bold, and nothing else), so
+     the browser was synthesising it. 700 is both the app's answer and a real
+     file. A `font-*` utility on the element still wins. */
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
-    font-weight: 500;
-    letter-spacing: -0.024em;
+    font-weight: 700;
     text-wrap: balance;
   }
 
-  h3, h4, h5, h6 {
-    font-family: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
-    text-wrap: balance;
+  h1, h2 {
+    letter-spacing: -0.02em;
   }
 
   /* A paragraph should never run the full width of a wide container. Pages can
@@ -285,6 +432,21 @@
 }
 
 @layer components {
+  /* The app's own screen background, as a band.
+     PhaseBackground.swift paints the whole screen with a top-to-bottom wash
+     of the current phase's bgTop / bgMid / bgBot. For most of a month that
+     is groupA, the follicular and luteal palette, which is what this uses.
+     It is the single strongest thing the website can borrow from the app:
+     anyone who has Sakhi open recognises it immediately. */
+  .phase-ground {
+    background-image: linear-gradient(
+      to bottom,
+      var(--phase-bg-top) 0%,
+      var(--phase-bg-mid) 55%,
+      var(--phase-bg-bot) 100%
+    );
+  }
+
   /* The emphasised clause in a headline. Lighter grey, same weight, no italic:
      at Lato 700 an italic clause reads as a different voice, not an accent.
      Layered so a text-* utility on the span can still override it. */
@@ -917,5 +1079,76 @@
   .sakhi-heart,
   .sakhi-ring {
     animation: none !important;
+  }
+}
+
+/* ===========================================================================
+   Apple motion, for the homepage.
+
+   Every number below was read off apple.com/in/iphone-duo's own stylesheet
+   (overview.built.css, fetched 2026-11-16) rather than guessed, because the
+   whole character of the thing is in how small the numbers are:
+
+     --motion-duration-long : 320ms
+     --motion-delay-medium  :  80ms   (between groups)
+     --motion-delay-rapid   :  20ms   (between links inside a group)
+     @keyframes link-in     : opacity 0 -> 1, translateY(-4px) -> 0
+     timing-function        : ease
+
+   Four pixels, from ABOVE, in a third of a second. That is the entire reveal.
+   The site's own `.reveal` moves 20px from below over 560ms, which is a
+   perfectly good reveal and stays exactly as it is for every other page —
+   this is a second, quieter one, used only where the homepage wants Apple's
+   register. The two are deliberately not merged.
+
+   It reuses the same safety design as `.reveal`, and for the same reasons:
+   the hidden state is gated behind `.js-reveal` (set before first paint by
+   the inline script in layout.tsx), so no-JS readers never get a blank page,
+   and a failsafe animation puts the content back if the bundle never
+   hydrates. See the `.reveal` comment above for the full story.
+   =========================================================================== */
+@layer components {
+  .ap-reveal > * {
+    transition:
+      opacity 320ms ease,
+      transform 320ms ease;
+  }
+
+  .js-reveal .ap-reveal:not(.is-revealed) > * {
+    opacity: 0;
+    transform: translateY(-4px);
+    animation: reveal-failsafe 1ms linear 1.2s forwards;
+  }
+
+  /* The 80ms group stagger. Apple indexes this in markup via
+     --motion-group-index; nth-child does the same job here without the call
+     site having to count. Eight is enough for every block on the page — a
+     ninth child simply arrives with the eighth, which is the right failure
+     mode (nothing is ever left hidden). */
+  .ap-reveal.is-revealed > *:nth-child(1) { transition-delay: 0ms; }
+  .ap-reveal.is-revealed > *:nth-child(2) { transition-delay: 80ms; }
+  .ap-reveal.is-revealed > *:nth-child(3) { transition-delay: 160ms; }
+  .ap-reveal.is-revealed > *:nth-child(4) { transition-delay: 240ms; }
+  .ap-reveal.is-revealed > *:nth-child(5) { transition-delay: 320ms; }
+  .ap-reveal.is-revealed > *:nth-child(6) { transition-delay: 400ms; }
+  .ap-reveal.is-revealed > *:nth-child(7) { transition-delay: 480ms; }
+  .ap-reveal.is-revealed > *:nth-child(n + 8) { transition-delay: 560ms; }
+
+  /* The rapid variant, for a row of sibling items that should feel like one
+     gesture rather than a queue (Apple uses 20ms between links in a group). */
+  .ap-reveal-rapid.is-revealed > *:nth-child(1) { transition-delay: 0ms; }
+  .ap-reveal-rapid.is-revealed > *:nth-child(2) { transition-delay: 20ms; }
+  .ap-reveal-rapid.is-revealed > *:nth-child(3) { transition-delay: 40ms; }
+  .ap-reveal-rapid.is-revealed > *:nth-child(4) { transition-delay: 60ms; }
+  .ap-reveal-rapid.is-revealed > *:nth-child(n + 5) { transition-delay: 80ms; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  /* Same contract as `.reveal`: when the transition is stripped, content must
+     never be left sitting at opacity 0. */
+  .js-reveal .ap-reveal:not(.is-revealed) > * {
+    opacity: 1;
+    transform: none;
   }
 }
