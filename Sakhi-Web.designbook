@@ -8,12 +8,12 @@
   },
   "sections": [
     {
-      "id": "hero-art",
-      "name": "Homepage hero, art directions",
+      "id": "hero-colour",
+      "name": "Homepage hero, colour directions",
       "frames": [
-        "exp:01-hero-scatter",
-        "exp:02-hero-collage",
-        "exp:03-hero-framed"
+        "exp:01-hero-blush-art",
+        "exp:02-hero-paper",
+        "exp:03-hero-rose"
       ]
     }
   ],

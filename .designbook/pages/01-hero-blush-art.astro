@@ -1,0 +1,16 @@
+---
+// Colour 1, blush with art. The lightest pink ground, with the drawn marks loose in the background on both sides of the headline.
+//
+// The layout is src/app/page.tsx's own, untouched. This page carries one
+// thing: the ground class that colours it.
+import Screen from '@kit/base/Screen.astro';
+import WebTokens from '@board/parts/WebTokens.astro';
+import Hero from '@board/parts/Hero.astro';
+---
+
+<WebTokens />
+
+<Screen title="Hero, blush with art" width={1440} height={900} device="web" grow="yes" group="hero" background="transparent"
+        source="src/app/page.tsx">
+  <Hero ground="g-art" art />
+</Screen>
