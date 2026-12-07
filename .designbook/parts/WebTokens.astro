@@ -174,8 +174,7 @@
     color: var(--w-sub);
   }
 
-  /* One row (Karan, 2026-12-07). Two stores, side by side and the same
-     size, because the app is live on both and neither is the second one. */
+  /* One row rather than a stack (Karan, 2026-12-07). */
   .w-cta {
     display: flex;
     flex-direction: row;
@@ -188,29 +187,12 @@
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    min-width: 232px;
-    padding: 18px 30px;
+    padding: 24px 32px;
     border-radius: 999px;
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 700;
     line-height: 1;
     text-decoration: none;
-  }
-
-  /* The store name sits over a smaller line, the way a store badge reads. */
-  .w-btn span {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    text-align: left;
-  }
-
-  .w-btn small {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    opacity: 0.72;
   }
 
   .w-btn-fill {
