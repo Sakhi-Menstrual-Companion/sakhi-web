@@ -1,0 +1,92 @@
+---
+// Direction 2, collage. The same copy, but the art is made of Sakhi's own
+// photographs rather than drawn marks: two prints pinned at slight angles
+// over a torn pink shape, with the app screen laid on top and only a few
+// marks around the edge.
+//
+// The difference from direction 1 in one line: there the decoration is drawn,
+// here it is photographic, so the page leads with real Indian women rather
+// than with ornament. Every photo is already in src/assets.
+import Screen from '@kit/base/Screen.astro';
+import WebTokens from '@board/parts/WebTokens.astro';
+import Mark from '@board/parts/Marks.astro';
+---
+
+<WebTokens />
+
+<Screen title="Hero, collage" width={1440} height={900} grow="yes" group="hero" background="transparent">
+  <div class="w co">
+    <nav class="w-nav">
+      <span class="w-brand">
+        <span class="w-brand-dot">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M12 21.2c-1.1-.9-8.6-5.4-9.5-10.4C1.8 7.3 4 4.1 7.2 3.7c2-.3 3.9.7 4.9 2.4 1-1.8 2.8-2.9 4.8-2.6 3.3.4 5.4 3.7 4.6 7.2-1 5-8.3 9.6-9.5 10.5z"/></svg>
+        </span>
+        sakhi.
+      </span>
+      <span class="w-links">
+        <a href="#">Features</a>
+        <a href="#">Health Library</a>
+        <span class="w-nav-cta">Download</span>
+      </span>
+    </nav>
+
+    <div class="w-inner">
+      <div class="co-grid">
+        <div>
+          <span class="w-eyebrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.2c-1.1-.9-8.6-5.4-9.5-10.4C1.8 7.3 4 4.1 7.2 3.7c2-.3 3.9.7 4.9 2.4 1-1.8 2.8-2.9 4.8-2.6 3.3.4 5.4 3.7 4.6 7.2-1 5-8.3 9.6-9.5 10.5z"/></svg>
+            Featured by Apple
+          </span>
+
+          <h1 class="w-h1">
+            Know your<br />
+            <span class="w-em">own body
+              <svg viewBox="0 0 300 14" preserveAspectRatio="none" fill="none">
+                <path d="M3 9.6c58-4.4 186-6.2 294-3.1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="w-lede">
+            The health companion for Indian women. Her cycle, her symptoms, sixteen
+            conditions and an AI that reads her own history, in one calm place.
+          </p>
+
+          <div class="w-cta">
+            <span class="w-btn w-btn-fill">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
+              Download Sakhi
+            </span>
+            <span class="w-btn w-btn-ghost">See what it does</span>
+          </div>
+        </div>
+
+        <div class="co-stage">
+          <span class="co-blob"></span>
+
+          <span class="co-photo co-photo-a">
+            <img src="/@repo/src/assets/lifestyle-living-room.jpg" alt="Two Indian women sitting together on a living room floor, mid conversation" />
+          </span>
+
+          <span class="co-photo co-photo-b">
+            <img src="/@repo/src/assets/lifestyle-sakhi-ai-chat.jpg" alt="A young Indian woman typing a question into Sakhi on her phone" />
+          </span>
+
+          <img class="co-phone" src="/@repo/src/assets/framed-calendar.png" alt="Sakhi's home screen on day 2 of a period, the September calendar open underneath" />
+
+          {/* Only four marks here, and all at the edge: the photographs are
+              already carrying the warmth, so more would crowd them. */}
+          <Mark name="sparkle" size={26} color="var(--w-primary)" top="2px" right="112px" opacity={0.9} />
+          <Mark name="sprig" size={44} color="var(--w-rose-soft)" rotate={-22} bottom="52px" left="-18px" opacity={0.85} />
+          <Mark name="heart" size={20} color="var(--w-rose-mid)" rotate={-12} top="296px" left="-12px" />
+          <Mark name="beads" size={52} color="var(--w-tint-strong)" rotate={-8} top="34px" right="4px" />
+
+          <span class="w-card" style="bottom:116px;left:-30px;transform:rotate(-2.5deg)">
+            <span class="w-card-k">16</span>
+            <span class="w-card-l">conditions tracked,<br />from PCOD to anemia</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</Screen>

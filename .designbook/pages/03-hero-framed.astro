@@ -1,0 +1,83 @@
+---
+// Direction 3, framed. The hero sits inside one large rounded window laid on
+// the pink ground, so the art is outside the frame and the product is inside
+// it. Type is centred, and the foot of the window is a row: a photograph, the
+// app screen, a photograph.
+//
+// The difference from the other two in one line: there the art and the
+// content share one plane, here they are on two, which is what lets the page
+// be decorated without the decoration ever sitting behind the words.
+import Screen from '@kit/base/Screen.astro';
+import WebTokens from '@board/parts/WebTokens.astro';
+import Mark from '@board/parts/Marks.astro';
+---
+
+<WebTokens />
+
+<Screen title="Hero, framed" width={1440} height={900} grow="yes" group="hero" background="transparent">
+  <div class="w fr">
+    <nav class="w-nav">
+      <span class="w-brand">
+        <span class="w-brand-dot">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M12 21.2c-1.1-.9-8.6-5.4-9.5-10.4C1.8 7.3 4 4.1 7.2 3.7c2-.3 3.9.7 4.9 2.4 1-1.8 2.8-2.9 4.8-2.6 3.3.4 5.4 3.7 4.6 7.2-1 5-8.3 9.6-9.5 10.5z"/></svg>
+        </span>
+        sakhi.
+      </span>
+      <span class="w-links">
+        <a href="#">Features</a>
+        <a href="#">Health Library</a>
+        <span class="w-nav-cta">Download</span>
+      </span>
+    </nav>
+
+    {/* The art lives out here, on the ground, never inside the window. */}
+    <Mark name="sprig" size={76} color="var(--w-rose-soft)" rotate={-24} top="118px" left="36px" opacity={0.85} />
+    <Mark name="bloom" size={52} color="var(--w-tint-strong)" rotate={14} top="268px" left="106px" />
+    <Mark name="heart" size={28} color="var(--w-primary)" rotate={-12} top="214px" left="24px" opacity={0.9} />
+    <Mark name="beads" size={64} color="var(--w-rose-soft)" rotate={200} top="420px" left="54px" opacity={0.75} />
+    <Mark name="sparkle" size={34} color="var(--w-rose-mid)" top="140px" right="52px" opacity={0.9} />
+    <Mark name="petal" size={44} color="var(--w-menstrual-fill)" rotate={28} top="300px" right="24px" />
+    <Mark name="sprig" size={58} color="var(--w-tint-strong)" rotate={164} top="470px" right="66px" />
+    <Mark name="heart" size={18} color="var(--w-rose-mid)" rotate={18} top="386px" right="116px" opacity={0.8} />
+
+    <div class="fr-window">
+      <div class="fr-pad">
+        <span class="w-eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.2c-1.1-.9-8.6-5.4-9.5-10.4C1.8 7.3 4 4.1 7.2 3.7c2-.3 3.9.7 4.9 2.4 1-1.8 2.8-2.9 4.8-2.6 3.3.4 5.4 3.7 4.6 7.2-1 5-8.3 9.6-9.5 10.5z"/></svg>
+          Featured by Apple
+        </span>
+
+        <h1 class="w-h1">
+          Know your <span class="w-em">own body
+            <svg viewBox="0 0 300 14" preserveAspectRatio="none" fill="none">
+              <path d="M3 9.6c58-4.4 186-6.2 294-3.1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h1>
+
+        <p class="w-lede">
+          The health companion for Indian women. Her cycle, her symptoms, sixteen
+          conditions and an AI that reads her own history, in one calm place.
+        </p>
+
+        <div class="w-cta fr-cta">
+          <span class="w-btn w-btn-fill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
+            Download Sakhi
+          </span>
+          <span class="w-btn w-btn-ghost">See what it does</span>
+        </div>
+
+        <div class="fr-strip">
+          <span class="fr-side fr-side-l">
+            <img src="/@repo/src/assets/lifestyle-living-room.jpg" alt="Two Indian women sitting together on a living room floor, mid conversation" />
+          </span>
+          <img class="fr-phone" src="/@repo/src/assets/framed-calendar.png" alt="Sakhi's home screen on day 2 of a period, the September calendar open underneath" />
+          <span class="fr-side fr-side-r">
+            <img src="/@repo/src/assets/lifestyle-sakhi-ai-chat.jpg" alt="A young Indian woman typing a question into Sakhi on her phone" />
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</Screen>

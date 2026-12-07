@@ -1,0 +1,13 @@
+{
+  "designbook": 1,
+  "name": "Sakhi Web",
+  "resources": ".designbook",
+  "frame": { "width": 1440, "height": 900 },
+  "sections": [
+    {
+      "id": "hero-art",
+      "name": "Homepage hero, art directions",
+      "frames": ["exp:01-hero-scatter", "exp:02-hero-collage", "exp:03-hero-framed"]
+    }
+  ]
+}
