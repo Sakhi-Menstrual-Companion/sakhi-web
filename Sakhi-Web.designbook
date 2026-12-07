@@ -26,6 +26,15 @@
     },
     "exp:03-hero-framed": {
       "bezel": false
+    },
+    "exp:01-hero-blush-art": {
+      "bezel": false
+    },
+    "exp:02-hero-paper": {
+      "bezel": false
+    },
+    "exp:03-hero-rose": {
+      "bezel": false
     }
   }
 }
