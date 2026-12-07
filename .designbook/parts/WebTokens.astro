@@ -48,12 +48,13 @@
     --w-sub: rgba(108, 22, 67, 0.72);
     --w-outline: var(--w-plum);
     --w-ghostfill: #ffffff;
-    --w-navfill: #ffffff;
-    --w-navedge: var(--w-rose-soft);
-    --w-navink: var(--w-plum);
-    --w-navshadow: 0 12px 28px -12px rgba(108, 22, 67, 0.26);
-    /* SakhiWordmark's own default tone. */
-    --w-word: var(--w-primary);
+    /* Plum taken most of the way to black, kept warm rather than neutral so
+       it belongs to the pink under it. Translucent, so the ground still
+       moves behind it. */
+    --w-navfill: rgba(40, 9, 25, 0.84);
+    --w-navink: rgba(255, 255, 255, 0.78);
+    --w-navshadow: 0 16px 36px -20px rgba(58, 12, 34, 0.7);
+    --w-word: #ffffff;
     --w-grain: 0.5;
   }
 
@@ -95,7 +96,6 @@
     justify-content: space-between;
     border-radius: 999px;
     background: var(--w-navfill);
-    border: 1.5px solid var(--w-navedge);
     box-shadow: var(--w-navshadow);
     backdrop-filter: blur(20px) saturate(180%);
   }
@@ -239,12 +239,7 @@
     --w-title: #ffffff;
     --w-sub: rgba(255, 255, 255, 0.72);
     --w-outline: #ffffff;
-    --w-navfill: rgba(255, 255, 255, 0.14);
-    --w-navedge: rgba(255, 255, 255, 0.34);
-    --w-navink: #ffffff;
-    --w-navshadow: none;
     --w-ghostfill: transparent;
-    --w-word: #ffffff;
     --w-grain: 0.35;
   }
 </style>
