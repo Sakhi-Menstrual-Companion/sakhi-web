@@ -1,34 +1,33 @@
 ---
-// Sakhi's web tokens, and the layout for the three hero directions.
+// Sakhi's web tokens, and the homepage hero exactly as the site builds it.
+//
+// THE LAYOUT DOES NOT MOVE. Karan, 2026-12-07: the layout stays as it is, the
+// colour is the only thing being tried. So every number below is read off
+// src/app/page.tsx as it stands: the 1024 nav pill at 64 tall, the centred
+// 100px headline, the 20px line under it, the two pills stacked rather than
+// side by side, and the 400 wide phone below them. A direction changes the
+// ground and the ink and nothing else.
 //
 // WHY IT IS ALL IN HERE. A page's own `<style>` block on this board stops
 // being rebuilt after the first build, so a style edit never shows while a
 // markup edit does. Everything visual therefore lives in this part as
 // `is:global`, and the pages beside it carry markup only.
 //
-// WHERE THE VALUES COME FROM. `src/app/globals.css` in this repo, which in
-// turn names the app token behind each one. Nothing here is a colour of its
-// own: the deepest pink on these pages is the brand's own #f61887, the
-// darkest text is plum #6c1643, which is groupA level 1.
-//
-// Type is the site's own pairing: Lato for headings, Inter for body.
+// WHERE THE COLOURS COME FROM. `src/app/globals.css`, which names the app
+// token behind each one. Nothing here is a colour of its own.
 ---
 
 <style is:global>
   @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Inter:wght@400;500;600&display=swap');
 
   :root {
-    /* Brand, groupF */
     --w-primary: #f61887;
     --w-secondary: #bb2968;
-    --w-button-fill: #f4e4ea;
     --w-accent: #f8e5ec;
     --w-shell: #f8f2f4;
 
-    /* groupA, the resting pink ladder */
     --w-plum: #6c1643;
     --w-rose-deep: #b4236b;
-    --w-rose: #c6387c;
     --w-rose-mid: #dc548f;
     --w-rose-soft: #e891b6;
     --w-tint-strong: #f3cbe2;
@@ -38,21 +37,27 @@
     --w-paper: #fefcfe;
 
     --w-menstrual-fill: #ffd5e6;
-    --w-ovulation-fill: #daf0ec;
-    --w-ovulation-ink: #007a7a;
-
     --w-ink: #616161;
 
     --w-head: 'Lato', system-ui, sans-serif;
     --w-body: 'Inter', system-ui, sans-serif;
+
+    /* What a direction sets. The default is the light one. */
+    --w-ground: var(--w-paper);
+    --w-title: var(--w-plum);
+    --w-sub: rgba(108, 22, 67, 0.72);
+    --w-outline: var(--w-plum);
+    --w-navfill: rgba(255, 255, 255, 0.72);
+    --w-navedge: rgba(108, 22, 67, 0.08);
+    --w-navink: rgba(108, 22, 67, 0.78);
+    --w-grain: 0.5;
   }
 
   .w {
     position: relative;
-    min-height: 900px;
     overflow: hidden;
     font-family: var(--w-body);
-    color: var(--w-plum);
+    background: var(--w-ground);
     isolation: isolate;
   }
 
@@ -60,27 +65,19 @@
     box-sizing: border-box;
   }
 
-  /* The paper grain every direction sits on. 180px of fractal noise tinted
-     plum and held under ten per cent, so the ground reads as paper rather
-     than as a flat fill. */
+  /* The paper grain. 180px of fractal noise tinted plum and held under ten
+     per cent, so a ground reads as paper rather than as one flat fill. */
   .w::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 3;
-    opacity: 0.5;
+    z-index: 5;
+    opacity: var(--w-grain);
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.09  0 0 0 0 0.26  0 0 0 0.07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   }
 
-  .w-inner {
-    position: relative;
-    z-index: 2;
-    width: 1120px;
-    margin: 0 auto;
-  }
-
-  /* ---------------------------------------------------------------- nav */
+  /* ----------------------------------------------- the nav, 1024 x 64 */
 
   .w-nav {
     position: relative;
@@ -93,8 +90,8 @@
     align-items: center;
     justify-content: space-between;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(108, 22, 67, 0.07);
+    background: var(--w-navfill);
+    border: 1px solid var(--w-navedge);
     backdrop-filter: blur(20px) saturate(180%);
   }
 
@@ -105,7 +102,7 @@
     font-family: var(--w-head);
     font-size: 19px;
     font-weight: 700;
-    color: var(--w-plum);
+    color: var(--w-title);
   }
 
   .w-brand-dot {
@@ -126,7 +123,7 @@
   .w-links a {
     padding: 8px 12px;
     font-size: 13px;
-    color: rgba(108, 22, 67, 0.78);
+    color: var(--w-navink);
     text-decoration: none;
   }
 
@@ -140,74 +137,52 @@
     font-weight: 600;
   }
 
-  /* ------------------------------------------------------------ copy */
+  /* --------------------------------------------------------- the hero */
 
-  .w-eyebrow {
-    display: inline-flex;
+  .w-hero {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 7px 15px 7px 11px;
-    border-radius: 999px;
-    background: #fff;
-    border: 1px solid var(--w-tint-strong);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--w-rose-deep);
+    padding-top: 80px;
   }
 
   .w-h1 {
-    margin: 22px 0 0;
+    margin: 0 0 24px;
     font-family: var(--w-head);
-    font-size: 72px;
-    line-height: 1.02;
+    font-size: 100px;
+    line-height: 1;
     letter-spacing: -0.03em;
     font-weight: 700;
-    color: var(--w-plum);
-  }
-
-  /* The one emphasised word. A colour and a drawn underline, not a
-     different family: the site ships Lato and Inter and nothing else. */
-  .w-em {
-    position: relative;
-    color: var(--w-primary);
-    white-space: nowrap;
-  }
-
-  .w-em svg {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -12px;
-    width: 100%;
-    height: 14px;
-    color: var(--w-rose-soft);
+    text-align: center;
+    color: var(--w-title);
   }
 
   .w-lede {
-    margin: 26px 0 0;
-    max-width: 30rem;
-    font-size: 17px;
-    line-height: 1.65;
-    color: var(--w-ink);
+    margin: 0 0 40px;
+    font-size: 20px;
+    text-align: center;
+    color: var(--w-sub);
   }
 
+  /* Stacked, not side by side: that is what the page does. */
   .w-cta {
-    margin-top: 32px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
   }
 
   .w-btn {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 15px 26px;
+    gap: 12px;
+    padding: 24px 32px;
     border-radius: 999px;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
     text-decoration: none;
   }
 
@@ -217,245 +192,46 @@
   }
 
   .w-btn-ghost {
-    background: #fff;
-    color: var(--w-plum);
-    border: 1.5px solid var(--w-tint-strong);
+    border: 2px solid var(--w-outline);
+    color: var(--w-outline);
   }
 
-  /* -------------------------------------------------- floating cards */
-
-  .w-card {
-    position: absolute;
-    z-index: 2;
-    padding: 13px 16px;
-    border-radius: 16px;
-    background: #fff;
-    border: 1px solid rgba(108, 22, 67, 0.06);
-    box-shadow: 0 14px 34px -18px rgba(108, 22, 67, 0.4);
+  .w-phone {
+    display: block;
+    width: 400px;
+    margin: 0 auto;
   }
 
-  .w-card-k {
-    font-family: var(--w-head);
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--w-primary);
+  /* ======================================================== grounds === */
+
+  /* 1. Blush, with the drawn marks loose behind the hero. */
+  .g-art {
+    --w-ground:
+      radial-gradient(46rem 32rem at 12% 4%, var(--w-tint) 0%, transparent 62%),
+      radial-gradient(40rem 30rem at 90% 16%, var(--w-menstrual-fill) 0%, transparent 58%),
+      linear-gradient(to bottom, var(--w-accent-faint) 0%, var(--w-paper) 78%);
   }
 
-  .w-card-l {
-    margin-top: 4px;
-    font-size: 11.5px;
-    line-height: 1.35;
-    color: var(--w-ink);
-  }
-
-  .w-card-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .w-card-ico {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-  }
-
-  /* ============================================ 1. scatter ============ */
-
-  .sc {
-    background:
-      radial-gradient(46rem 32rem at 12% 2%, var(--w-tint) 0%, transparent 62%),
-      radial-gradient(40rem 30rem at 92% 14%, var(--w-menstrual-fill) 0%, transparent 60%),
-      linear-gradient(to bottom, var(--w-accent-faint) 0%, var(--w-paper) 72%);
-  }
-
-  .sc-grid {
-    display: grid;
-    grid-template-columns: 1fr 520px;
-    align-items: center;
-    gap: 40px;
-    padding: 76px 0 90px;
-  }
-
-  /* The phone sits on a soft disc, which is what gives the right side a
-     centre of gravity for the marks to orbit. */
-  .sc-stage {
-    position: relative;
-    height: 640px;
-  }
-
-  .sc-disc {
-    position: absolute;
-    top: 42px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 430px;
-    height: 430px;
-    border-radius: 999px;
-    background: radial-gradient(circle at 42% 34%, #fff 0%, var(--w-accent-soft) 48%, var(--w-tint-strong) 100%);
-  }
-
-  .sc-phone {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 268px;
-    filter: drop-shadow(0 34px 50px rgba(108, 22, 67, 0.22));
-  }
-
-  /* ============================================ 2. collage ============ */
-
-  .co {
-    background:
-      radial-gradient(44rem 30rem at 86% 6%, var(--w-tint) 0%, transparent 60%),
+  /* 2. Paper. The same wash, far weaker, and no marks at all. */
+  .g-paper {
+    --w-ground:
+      radial-gradient(44rem 30rem at 86% 10%, var(--w-accent-faint) 0%, transparent 60%),
       linear-gradient(to bottom, var(--w-paper) 0%, var(--w-accent-faint) 100%);
+    --w-grain: 0.75;
   }
 
-  .co-grid {
-    display: grid;
-    grid-template-columns: 1fr 560px;
-    align-items: center;
-    gap: 32px;
-    padding: 72px 0 86px;
-  }
-
-  .co-stage {
-    position: relative;
-    height: 620px;
-  }
-
-  /* A soft shape behind the cluster, not a circle: it reads as a torn
-     piece of paper rather than as a bubble. */
-  .co-blob {
-    position: absolute;
-    inset: 36px 10px 44px 24px;
-    background: linear-gradient(150deg, var(--w-menstrual-fill), var(--w-tint-strong));
-    border-radius: 48% 52% 44% 56% / 54% 44% 56% 46%;
-  }
-
-  .co-photo {
-    position: absolute;
-    overflow: hidden;
-    border-radius: 22px;
-    box-shadow: 0 22px 44px -22px rgba(108, 22, 67, 0.44);
-    background: #fff;
-  }
-
-  .co-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .co-photo-a {
-    top: 8px;
-    left: 8px;
-    width: 236px;
-    height: 286px;
-    transform: rotate(-3.5deg);
-  }
-
-  .co-photo-b {
-    bottom: 10px;
-    right: 6px;
-    width: 206px;
-    height: 244px;
-    transform: rotate(3deg);
-  }
-
-  .co-phone {
-    position: absolute;
-    top: 72px;
-    right: 56px;
-    width: 230px;
-    filter: drop-shadow(0 30px 46px rgba(108, 22, 67, 0.26));
-  }
-
-  /* ============================================ 3. framed ============= */
-
-  .fr {
-    padding-bottom: 60px;
-    background:
-      radial-gradient(40rem 26rem at 8% 92%, var(--w-menstrual-fill) 0%, transparent 60%),
-      radial-gradient(38rem 26rem at 94% 10%, var(--w-tint) 0%, transparent 58%),
-      linear-gradient(to bottom, var(--w-accent-faint), var(--w-shell));
-  }
-
-  /* The hero is a window laid on the ground, so the art outside it is
-     clearly the page and the content inside is clearly the product. */
-  .fr-window {
-    position: relative;
-    z-index: 2;
-    margin: 28px auto 0;
-    width: 1120px;
-    border-radius: 40px;
-    background: var(--w-paper);
-    border: 1px solid rgba(108, 22, 67, 0.07);
-    box-shadow: 0 40px 90px -50px rgba(108, 22, 67, 0.46);
-    overflow: hidden;
-  }
-
-  .fr-pad {
-    position: relative;
-    padding: 64px 0 0;
-    text-align: center;
-  }
-
-  .fr-pad .w-h1 {
-    font-size: 76px;
-  }
-
-  .fr-pad .w-lede {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .fr-cta {
-    justify-content: center;
-  }
-
-  .fr-strip {
-    position: relative;
-    margin-top: 44px;
-    height: 300px;
-  }
-
-  .fr-phone {
-    position: absolute;
-    bottom: -40px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 262px;
-    filter: drop-shadow(0 26px 44px rgba(108, 22, 67, 0.24));
-  }
-
-  .fr-side {
-    position: absolute;
-    bottom: 0;
-    width: 212px;
-    height: 240px;
-    overflow: hidden;
-    border-radius: 24px 24px 0 0;
-  }
-
-  .fr-side img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .fr-side-l {
-    left: 92px;
-  }
-
-  .fr-side-r {
-    right: 92px;
+  /* 3. Rose. Still colour rather than black, and the ink flips to white. */
+  .g-rose {
+    --w-ground:
+      radial-gradient(42rem 30rem at 18% 6%, var(--w-rose-mid) 0%, transparent 58%),
+      radial-gradient(40rem 28rem at 88% 86%, var(--w-secondary) 0%, transparent 60%),
+      linear-gradient(to bottom, var(--w-rose-deep) 0%, var(--w-plum) 100%);
+    --w-title: #ffffff;
+    --w-sub: rgba(255, 255, 255, 0.72);
+    --w-outline: #ffffff;
+    --w-navfill: rgba(255, 255, 255, 0.12);
+    --w-navedge: rgba(255, 255, 255, 0.16);
+    --w-navink: rgba(255, 255, 255, 0.8);
+    --w-grain: 0.35;
   }
 </style>
