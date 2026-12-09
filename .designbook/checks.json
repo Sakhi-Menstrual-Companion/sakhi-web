@@ -1,0 +1,327 @@
+{
+  "exp:01-hero-scatter": {
+    "at": "2026-12-07T11:24:26.575Z",
+    "title": "Hero, scatter",
+    "issues": [
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Features",
+        "detail": "4.0:1 against what is behind it, 4.5:1 is the floor",
+        "where": "a",
+        "box": {
+          "x": 918,
+          "y": 32,
+          "w": 77,
+          "h": 32
+        },
+        "count": 2,
+        "also": [
+          "Health Library"
+        ]
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Know your own body",
+        "detail": "1.8:1 against what is behind it, 3:1 is the floor",
+        "where": "h1.w-h1",
+        "box": {
+          "x": 160,
+          "y": 332,
+          "w": 560,
+          "h": 147
+        },
+        "count": 1,
+        "also": []
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "The health companion for Indian women. Her cycle, her sy",
+        "detail": "3.4:1 against what is behind it, 4.5:1 is the floor",
+        "where": "p.w-lede",
+        "box": {
+          "x": 160,
+          "y": 505,
+          "w": 480,
+          "h": 84
+        },
+        "count": 1,
+        "also": []
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Download Sakhi",
+        "detail": "3.9:1 against what is behind it, 4.5:1 is the floor",
+        "where": "span.w-btn.w-btn-fill",
+        "box": {
+          "x": 160,
+          "y": 623,
+          "w": 194,
+          "h": 49
+        },
+        "count": 1,
+        "also": []
+      },
+      {
+        "kind": "longer than its frame",
+        "severity": "warn",
+        "what": "the page",
+        "detail": "242px of it is below the bottom edge and is cropped",
+        "where": "",
+        "box": null,
+        "count": 1,
+        "also": []
+      }
+    ],
+    "failed": ""
+  },
+  "exp:02-hero-collage": {
+    "at": "2026-12-07T11:24:29.082Z",
+    "title": "Hero, collage",
+    "issues": [
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Features",
+        "detail": "4.0:1 against what is behind it, 4.5:1 is the floor",
+        "where": "a",
+        "box": {
+          "x": 918,
+          "y": 32,
+          "w": 77,
+          "h": 32
+        },
+        "count": 2,
+        "also": [
+          "Health Library"
+        ]
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Know your own body",
+        "detail": "1.8:1 against what is behind it, 3:1 is the floor",
+        "where": "h1.w-h1",
+        "box": {
+          "x": 160,
+          "y": 318,
+          "w": 528,
+          "h": 147
+        },
+        "count": 1,
+        "also": []
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "The health companion for Indian women. Her cycle, her sy",
+        "detail": "3.4:1 against what is behind it, 4.5:1 is the floor",
+        "where": "p.w-lede",
+        "box": {
+          "x": 160,
+          "y": 491,
+          "w": 480,
+          "h": 84
+        },
+        "count": 1,
+        "also": []
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Download Sakhi",
+        "detail": "3.9:1 against what is behind it, 4.5:1 is the floor",
+        "where": "span.w-btn.w-btn-fill",
+        "box": {
+          "x": 160,
+          "y": 609,
+          "w": 194,
+          "h": 49
+        },
+        "count": 1,
+        "also": []
+      },
+      {
+        "kind": "longer than its frame",
+        "severity": "warn",
+        "what": "the page",
+        "detail": "242px of it is below the bottom edge and is cropped",
+        "where": "",
+        "box": null,
+        "count": 1,
+        "also": []
+      }
+    ],
+    "failed": ""
+  },
+  "exp:03-hero-framed": {
+    "at": "2026-12-07T11:24:33.915Z",
+    "title": "Hero, framed",
+    "issues": [
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Features",
+        "detail": "4.0:1 against what is behind it, 4.5:1 is the floor",
+        "where": "a",
+        "box": {
+          "x": 918,
+          "y": 32,
+          "w": 77,
+          "h": 32
+        },
+        "count": 2,
+        "also": [
+          "Health Library"
+        ]
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Download Sakhi",
+        "detail": "3.9:1 against what is behind it, 4.5:1 is the floor",
+        "where": "span.w-btn.w-btn-fill",
+        "box": {
+          "x": 530,
+          "y": 447,
+          "w": 194,
+          "h": 49
+        },
+        "count": 1,
+        "also": []
+      },
+      {
+        "kind": "longer than its frame",
+        "severity": "warn",
+        "what": "the page",
+        "detail": "244px of it is below the bottom edge and is cropped",
+        "where": "",
+        "box": null,
+        "count": 1,
+        "also": []
+      }
+    ],
+    "failed": ""
+  },
+  "exp:01-hero-blush-art": {
+    "at": "2026-12-07T11:27:13.522Z",
+    "title": "Hero, blush with art",
+    "issues": [
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Features",
+        "detail": "4.0:1 against what is behind it, 4.5:1 is the floor",
+        "where": "a",
+        "box": {
+          "x": 1149,
+          "y": 214,
+          "w": 77,
+          "h": 32
+        },
+        "count": 2,
+        "also": [
+          "Health Library"
+        ]
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Know yourown body",
+        "detail": "1.8:1 against what is behind it, 3:1 is the floor",
+        "where": "h1.w-h1",
+        "box": {
+          "x": 720,
+          "y": 342,
+          "w": 461,
+          "h": 200
+        },
+        "count": 2,
+        "also": [
+          "See what it does"
+        ]
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "bad",
+        "what": "The health companion for Indian women",
+        "detail": "1.4:1 against what is behind it, 4.5:1 is the floor",
+        "where": "p.w-lede",
+        "box": {
+          "x": 761,
+          "y": 566,
+          "w": 381,
+          "h": 24
+        },
+        "count": 1,
+        "also": []
+      }
+    ],
+    "failed": ""
+  },
+  "exp:02-hero-paper": {
+    "at": "2026-12-07T11:27:15.241Z",
+    "title": "Hero, paper",
+    "issues": [
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Features",
+        "detail": "4.0:1 against what is behind it, 4.5:1 is the floor",
+        "where": "a",
+        "box": {
+          "x": 1149,
+          "y": 214,
+          "w": 77,
+          "h": 32
+        },
+        "count": 2,
+        "also": [
+          "Health Library"
+        ]
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "warn",
+        "what": "Know yourown body",
+        "detail": "1.8:1 against what is behind it, 3:1 is the floor",
+        "where": "h1.w-h1",
+        "box": {
+          "x": 720,
+          "y": 342,
+          "w": 461,
+          "h": 200
+        },
+        "count": 2,
+        "also": [
+          "See what it does"
+        ]
+      },
+      {
+        "kind": "cannot be read",
+        "severity": "bad",
+        "what": "The health companion for Indian women",
+        "detail": "1.4:1 against what is behind it, 4.5:1 is the floor",
+        "where": "p.w-lede",
+        "box": {
+          "x": 761,
+          "y": 566,
+          "w": 381,
+          "h": 24
+        },
+        "count": 1,
+        "also": []
+      }
+    ],
+    "failed": ""
+  },
+  "exp:03-hero-rose": {
+    "at": "2026-12-07T11:27:17.039Z",
+    "title": "Hero, rose",
+    "issues": [],
+    "failed": ""
+  }
+}
